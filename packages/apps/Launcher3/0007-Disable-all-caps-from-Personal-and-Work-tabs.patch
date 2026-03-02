@@ -1,0 +1,35 @@
+From 48880bcb142d284b8a1d374bc3287e890661ef82 Mon Sep 17 00:00:00 2001
+From: Michael Bestas <mkbestas@gmail.com>
+Date: Sat, 26 Nov 2022 16:39:06 +0200
+Subject: [PATCH 07/12] Disable all caps from Personal and Work tabs
+
+Matches Pixel launcher look.
+
+Change-Id: I3808763c13f25c12f31d6e6f98abd29dc3422d75
+---
+ res/layout/all_apps_personal_work_tabs.xml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/res/layout/all_apps_personal_work_tabs.xml b/res/layout/all_apps_personal_work_tabs.xml
+index 1435f82..86f5233 100644
+--- a/res/layout/all_apps_personal_work_tabs.xml
++++ b/res/layout/all_apps_personal_work_tabs.xml
+@@ -34,6 +34,7 @@
+         android:layout_weight="1"
+         android:background="@drawable/all_apps_tabs_background"
+         android:text="@string/all_apps_personal_tab"
++        android:textAllCaps="false"
+         android:contentDescription="@string/all_apps_personal_tab_content_description"
+         android:textColor="@color/all_apps_tab_text"
+         android:textSize="14sp"
+@@ -47,6 +48,7 @@
+         android:layout_weight="1"
+         android:background="@drawable/all_apps_tabs_background"
+         android:text="@string/all_apps_work_tab"
++        android:textAllCaps="false"
+         android:contentDescription="@string/all_apps_work_tab_content_description"
+         android:textColor="@color/all_apps_tab_text"
+         android:textSize="14sp"
+-- 
+2.43.0
+

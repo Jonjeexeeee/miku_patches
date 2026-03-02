@@ -1,0 +1,27 @@
+From ebaf5652b87a79054bec6ecb5774226fdc9fdc68 Mon Sep 17 00:00:00 2001
+From: a <b@c.d>
+Date: Thu, 14 Aug 2025 10:55:32 +0000
+Subject: [PATCH 3/3] WallpaperPicker2: forcefully enable photo picker
+
+Change-Id: Ie0485f724437a5f31b88c89dbb1324241519cc7f
+Signed-off-by: a <b@c.d>
+---
+ src/com/android/wallpaper/config/BaseFlags.kt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/com/android/wallpaper/config/BaseFlags.kt b/src/com/android/wallpaper/config/BaseFlags.kt
+index 18298ad..9fd2b9c 100644
+--- a/src/com/android/wallpaper/config/BaseFlags.kt
++++ b/src/com/android/wallpaper/config/BaseFlags.kt
+@@ -67,7 +67,7 @@ abstract class BaseFlags {
+ 
+     // This is just a local flag in order to ensure right behaviour in case
+     // something goes wrong with PhotoPicker integration.
+-    open fun isPhotoPickerEnabled() = false
++    open fun isPhotoPickerEnabled() = true
+ 
+     open fun isKeyguardQuickAffordanceEnabled(context: Context): Boolean {
+         return getCachedFlags(context)
+-- 
+2.43.0
+

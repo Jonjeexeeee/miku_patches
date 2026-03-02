@@ -1,0 +1,27 @@
+From 216b780a266fa2ece81fd98d261084a2370b5341 Mon Sep 17 00:00:00 2001
+From: maxwen <max.weninger@gmail.com>
+Date: Wed, 27 Oct 2021 15:11:33 +0200
+Subject: [PATCH 15/33] Settings: stop logspill from ProcessStats
+
+Change-Id: I8e8ca1615eb10340c62c0c7d5a287a708368e7dd
+Signed-off-by: Pranav Vashi <neobuddy89@gmail.com>
+---
+ src/com/android/settings/applications/ProcStatsData.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/com/android/settings/applications/ProcStatsData.java b/src/com/android/settings/applications/ProcStatsData.java
+index aedb066..fd17898 100644
+--- a/src/com/android/settings/applications/ProcStatsData.java
++++ b/src/com/android/settings/applications/ProcStatsData.java
+@@ -274,7 +274,7 @@ public class ProcStatsData {
+                         final ProcessState proc = mStats.mProcesses.get(pkgProc.getName(),
+                                 pkgProc.getUid());
+                         if (proc == null) {
+-                            Log.w(TAG, "No process found for pkg " + st.mPackageName
++                            if (DEBUG) Log.w(TAG, "No process found for pkg " + st.mPackageName
+                                     + "/" + st.mUid + " proc name " + pkgProc.getName());
+                             continue;
+                         }
+-- 
+2.43.0
+

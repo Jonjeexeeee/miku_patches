@@ -1,0 +1,30 @@
+From cb2b38eae95ab049050e5edc504530b9a4e6f9b3 Mon Sep 17 00:00:00 2001
+From: fukiame <fukiame@proton.me>
+Date: Wed, 13 Aug 2025 16:45:55 +0000
+Subject: [PATCH 31/33] Settings: pm: allow disabling wellbeing packages
+
+its up to the user
+
+Change-Id: Idb9fae2528363001981d9a29d6f58459150e4ae1
+Signed-off-by: a <b@c.d>
+---
+ .../settings/applications/ApplicationFeatureProviderImpl.java  | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/src/com/android/settings/applications/ApplicationFeatureProviderImpl.java b/src/com/android/settings/applications/ApplicationFeatureProviderImpl.java
+index 62c5910..7ce7dec 100644
+--- a/src/com/android/settings/applications/ApplicationFeatureProviderImpl.java
++++ b/src/com/android/settings/applications/ApplicationFeatureProviderImpl.java
+@@ -198,9 +198,6 @@ public class ApplicationFeatureProviderImpl implements ApplicationFeatureProvide
+         // Keep Package Installer enabled.
+         keepEnabledPackages.add(mContext.getString(R.string.config_package_installer_package_name));
+ 
+-        if (mPm.getWellbeingPackageName() != null) {
+-            keepEnabledPackages.add(mPm.getWellbeingPackageName());
+-        }
+         return keepEnabledPackages;
+     }
+ 
+-- 
+2.43.0
+

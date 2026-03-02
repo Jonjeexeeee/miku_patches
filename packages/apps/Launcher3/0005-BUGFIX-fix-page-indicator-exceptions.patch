@@ -1,0 +1,37 @@
+From 5ffacf8b9e54f1b0f211bad9c81f15cdcc0cfed9 Mon Sep 17 00:00:00 2001
+From: rmp22 <195054967+rmp22@users.noreply.github.com>
+Date: Tue, 5 Aug 2025 21:50:54 +0800
+Subject: [PATCH 05/12] [BUGFIX] fix page indicator exceptions
+
+Change-Id: I1d7f0a7aa4987869ae865e974ff2332079138a20
+Signed-off-by: rmp22 <195054967+rmp22@users.noreply.github.com>
+---
+ .../android/launcher3/pageindicators/PageIndicatorDots.java  | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/com/android/launcher3/pageindicators/PageIndicatorDots.java b/src/com/android/launcher3/pageindicators/PageIndicatorDots.java
+index 8f80515..355bba3 100644
+--- a/src/com/android/launcher3/pageindicators/PageIndicatorDots.java
++++ b/src/com/android/launcher3/pageindicators/PageIndicatorDots.java
+@@ -47,6 +47,7 @@ import android.view.animation.OvershootInterpolator;
+ 
+ import androidx.annotation.Nullable;
+ import androidx.annotation.VisibleForTesting;
++import androidx.core.content.ContextCompat;
+ 
+ import com.android.launcher3.Insettable;
+ import com.android.launcher3.R;
+@@ -186,8 +187,8 @@ public class PageIndicatorDots extends View implements Insettable, PageIndicator
+                 : DOT_GAP_FACTOR * mDotRadius;
+         setOutlineProvider(new MyOutlineProver());
+         mIsRtl = Utilities.isRtl(getResources());
+-        mArrowRight = (VectorDrawable) getResources().getDrawable(R.drawable.ic_chevron_end);
+-        mArrowLeft = (VectorDrawable) getResources().getDrawable(R.drawable.ic_chevron_start);
++        mArrowRight = (VectorDrawable) ContextCompat.getDrawable(context, R.drawable.ic_chevron_end);
++        mArrowLeft = (VectorDrawable) ContextCompat.getDrawable(context, R.drawable.ic_chevron_start);
+     }
+ 
+     @Override
+-- 
+2.43.0
+

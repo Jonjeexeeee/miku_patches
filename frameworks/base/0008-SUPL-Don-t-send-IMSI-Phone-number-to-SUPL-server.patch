@@ -1,0 +1,64 @@
+From b03d45261975bf144221da19de788fbaa49d7360 Mon Sep 17 00:00:00 2001
+From: MSe1969 <mse1969@posteo.de>
+Date: Mon, 29 Oct 2018 12:14:17 +0100
+Subject: [PATCH 08/74] SUPL: Don't send IMSI / Phone number to SUPL server
+
+13: d93766fa56de
+
+Change-Id: I5ccc4d61e52ac11ef33f44618d0e610089885b87
+
+Squashed with:
+Author: Daniel Micay <danielmicay@gmail.com>
+Date:   Wed Mar 15 06:32:20 2023 -0400
+
+    simplify removal of SUPL IMSI / phone number
+
+    This is not required for SUPL to work and the comment about Google is
+    unnecessary.
+---
+ .../location/gnss/GnssLocationProvider.java   | 29 +------------------
+ 1 file changed, 1 insertion(+), 28 deletions(-)
+
+diff --git a/services/core/java/com/android/server/location/gnss/GnssLocationProvider.java b/services/core/java/com/android/server/location/gnss/GnssLocationProvider.java
+index 63bd9ab815b2..badcfb8646d7 100644
+--- a/services/core/java/com/android/server/location/gnss/GnssLocationProvider.java
++++ b/services/core/java/com/android/server/location/gnss/GnssLocationProvider.java
+@@ -1803,34 +1803,7 @@ public class GnssLocationProvider extends AbstractLocationProvider implements
+ 
+     @Override
+     public void onRequestSetID(@GnssNative.AGpsCallbacks.AgpsSetIdFlags int flags) {
+-        TelephonyManager phone = (TelephonyManager)
+-                mContext.getSystemService(Context.TELEPHONY_SERVICE);
+-        int type = AGPS_SETID_TYPE_NONE;
+-        String setId = null;
+-
+-        int subId = SubscriptionManager.getDefaultDataSubscriptionId();
+-        if (mGnssConfiguration.isActiveSimEmergencySuplEnabled() && mNIHandler.getInEmergency()
+-                && mNetworkConnectivityHandler.getActiveSubId() >= 0) {
+-            subId = mNetworkConnectivityHandler.getActiveSubId();
+-        }
+-        if (SubscriptionManager.isValidSubscriptionId(subId)) {
+-            phone = phone.createForSubscriptionId(subId);
+-        }
+-        if ((flags & AGPS_REQUEST_SETID_IMSI) == AGPS_REQUEST_SETID_IMSI) {
+-            setId = phone.getSubscriberId();
+-            if (setId != null) {
+-                // This means the framework has the SIM card.
+-                type = AGPS_SETID_TYPE_IMSI;
+-            }
+-        } else if ((flags & AGPS_REQUEST_SETID_MSISDN) == AGPS_REQUEST_SETID_MSISDN) {
+-            setId = phone.getLine1Number();
+-            if (setId != null) {
+-                // This means the framework has the SIM card.
+-                type = AGPS_SETID_TYPE_MSISDN;
+-            }
+-        }
+-
+-        mGnssNative.setAgpsSetId(type, (setId == null) ? "" : setId);
++        mGnssNative.setAgpsSetId(AGPS_SETID_TYPE_NONE, "");
+     }
+ 
+     @Override
+-- 
+2.43.0
+

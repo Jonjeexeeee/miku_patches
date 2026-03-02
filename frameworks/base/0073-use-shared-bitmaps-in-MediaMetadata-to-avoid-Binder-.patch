@@ -1,0 +1,43 @@
+From 47da8bed133d44ba83417e1cee235cd8398a80fa Mon Sep 17 00:00:00 2001
+From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
+Date: Sun, 20 Jul 2025 19:27:05 +0300
+Subject: [PATCH 73/74] use shared bitmaps in MediaMetadata to avoid Binder
+ failures
+
+MediaMetadata objects are transferred over Binder. Serialized heap bitmaps for media artwork are
+sometimes larger than the max Binder transaction size.
+
+This commit switches MediaMetadata to shared bitmaps in order to avoid Binder transaction failures.
+Shared bitmaps are very small in serialized form.
+
+Signed-off-by: Dmitrii <bankersenator@gmail.com>
+---
+ media/java/android/media/MediaMetadata.java | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/media/java/android/media/MediaMetadata.java b/media/java/android/media/MediaMetadata.java
+index d2c49b048393..888069232ce4 100644
+--- a/media/java/android/media/MediaMetadata.java
++++ b/media/java/android/media/MediaMetadata.java
+@@ -963,11 +963,15 @@ public final class MediaMetadata implements Parcelable {
+             if (mBitmapDimensionLimit != Integer.MAX_VALUE) {
+                 for (String key : mBundle.keySet()) {
+                     Object value = mBundle.get(key);
+-                    if (value instanceof Bitmap) {
+-                        Bitmap bmp = (Bitmap) value;
++                    if (value instanceof Bitmap bmp) {
++                        final Bitmap orig = bmp;
+                         if (bmp.getHeight() > mBitmapDimensionLimit
+                                 || bmp.getWidth() > mBitmapDimensionLimit) {
+-                            putBitmap(key, scaleBitmap(bmp, mBitmapDimensionLimit));
++                            bmp = scaleBitmap(bmp, mBitmapDimensionLimit);
++                        }
++                        Bitmap sharedBmp = bmp.asShared();
++                        if (orig != sharedBmp) {
++                            putBitmap(key, sharedBmp);
+                         }
+                     }
+                 }
+-- 
+2.43.0
+

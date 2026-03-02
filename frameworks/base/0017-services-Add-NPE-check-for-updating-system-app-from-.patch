@@ -1,0 +1,29 @@
+From e10e1a916238257464b593efc5d77a1e36440234 Mon Sep 17 00:00:00 2001
+From: Pranav Vashi <neobuddy89@gmail.com>
+Date: Sun, 25 Aug 2024 17:28:27 +0530
+Subject: [PATCH 17/74] services: Add NPE check for updating system app from
+ play store
+
+* Nasty gboard installation crashed system with soft reboot.
+
+Signed-off-by: Pranav Vashi <neobuddy89@gmail.com>
+---
+ .../core/java/com/android/server/pm/InstallPackageHelper.java   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/services/core/java/com/android/server/pm/InstallPackageHelper.java b/services/core/java/com/android/server/pm/InstallPackageHelper.java
+index d98f3617f587..9f04bcfc5658 100644
+--- a/services/core/java/com/android/server/pm/InstallPackageHelper.java
++++ b/services/core/java/com/android/server/pm/InstallPackageHelper.java
+@@ -1635,7 +1635,7 @@ final class InstallPackageHelper {
+                     replace = true;
+                     if (DEBUG_INSTALL) Slog.d(TAG, "Replace existing package: " + pkgName);
+                 }
+-                if (replace) {
++                if (ps != null && replace) {
+                     // Prevent apps opting out from runtime permissions
+                     final int oldTargetSdk = ps.getTargetSdkVersion();
+                     final int newTargetSdk = parsedPackage.getTargetSdkVersion();
+-- 
+2.43.0
+

@@ -1,0 +1,45 @@
+From 3203e56fb462be712ae36f0a793158963301050e Mon Sep 17 00:00:00 2001
+From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
+Date: Sat, 28 Jun 2025 21:06:02 +0300
+Subject: [PATCH 53/74] never force camera sound
+
+---
+ .../android/server/audio/AudioService.java    | 21 -------------------
+ 1 file changed, 21 deletions(-)
+
+diff --git a/services/core/java/com/android/server/audio/AudioService.java b/services/core/java/com/android/server/audio/AudioService.java
+index b1acfe830eed..53e41fd17cfe 100644
+--- a/services/core/java/com/android/server/audio/AudioService.java
++++ b/services/core/java/com/android/server/audio/AudioService.java
+@@ -12017,28 +12017,7 @@ public class AudioService extends IAudioService.Stub
+ 
+     //==========================================================================================
+ 
+-    // camera sound is forced if any of the resources corresponding to one active SIM
+-    // demands it.
+     private boolean readCameraSoundForced() {
+-        if (SystemProperties.getBoolean("audio.camerasound.force", false)
+-                || mContext.getResources().getBoolean(
+-                        com.android.internal.R.bool.config_camera_sound_forced)) {
+-            return true;
+-        }
+-
+-        SubscriptionManager subscriptionManager = mContext.getSystemService(
+-                SubscriptionManager.class);
+-        if (subscriptionManager == null) {
+-            Log.e(TAG, "readCameraSoundForced cannot create SubscriptionManager!");
+-            return false;
+-        }
+-        int[] subscriptionIds = subscriptionManager.getActiveSubscriptionIdList(false);
+-        for (int subId : subscriptionIds) {
+-            if (SubscriptionManager.getResourcesForSubId(mContext, subId).getBoolean(
+-                    com.android.internal.R.bool.config_camera_sound_forced)) {
+-                return true;
+-            }
+-        }
+         return false;
+     }
+ 
+-- 
+2.43.0
+

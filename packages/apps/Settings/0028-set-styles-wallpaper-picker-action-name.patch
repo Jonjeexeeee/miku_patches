@@ -1,0 +1,28 @@
+From e1d3b468e81cf56c25a0932c29654787c4a505d7 Mon Sep 17 00:00:00 2001
+From: Daniel Micay <danielmicay@gmail.com>
+Date: Fri, 14 Oct 2022 21:08:02 -0400
+Subject: [PATCH 28/33] set styles/wallpaper picker action name
+
+---
+ res/values/config.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/res/values/config.xml b/res/values/config.xml
+index e17f067..8e0e9d7 100644
+--- a/res/values/config.xml
++++ b/res/values/config.xml
+@@ -53,9 +53,9 @@
+     <!-- Fully-qualified class name for the styles & wallpaper picker activity. -->
+     <string name="config_styles_and_wallpaper_picker_class" translatable="false"></string>
+     <!-- Action name for the wallpaper picker activity. -->
+-    <string name="config_wallpaper_picker_action" translatable="false"></string>
++    <string name="config_wallpaper_picker_action" translatable="false">android.intent.action.MAIN</string>
+     <!-- Action name for the styles & wallpaper picker activity. -->
+-    <string name="config_styles_and_wallpaper_picker_action" translatable="false"></string>
++    <string name="config_styles_and_wallpaper_picker_action" translatable="false">android.intent.action.MAIN</string>
+     <!-- Intent extra for wallpaper picker activity. -->
+     <string name="config_wallpaper_picker_launch_extra" translatable="false">com.android.wallpaper.LAUNCH_SOURCE</string>
+ 
+-- 
+2.43.0
+

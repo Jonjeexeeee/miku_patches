@@ -1,0 +1,44 @@
+From 5ad97f6df6499ac244d72698bf3eb2bd15dedbee Mon Sep 17 00:00:00 2001
+From: Alex Cruz <du.alexcruz@gmail.com>
+Date: Tue, 17 Dec 2019 16:25:24 -0500
+Subject: [PATCH 14/33] Remove the "About phone" avatar.
+
+Change-Id: I1004f27885731e23ecb5b478c4c0ba79914971b5
+---
+ res/xml/my_device_info.xml                                 | 7 -------
+ .../deviceinfo/aboutphone/MyDeviceInfoFragment.java        | 1 -
+ 2 files changed, 8 deletions(-)
+
+diff --git a/res/xml/my_device_info.xml b/res/xml/my_device_info.xml
+index 601f0ba..6ec1550 100644
+--- a/res/xml/my_device_info.xml
++++ b/res/xml/my_device_info.xml
+@@ -21,13 +21,6 @@
+     android:key="my_device_info_pref_screen"
+     android:title="@string/about_settings">
+ 
+-    <com.android.settingslib.widget.LayoutPreference
+-        android:key="my_device_info_header"
+-        android:order="0"
+-        android:layout="@layout/settings_entity_header"
+-        android:selectable="false"
+-        settings:isPreferenceVisible="false"/>
+-
+     <PreferenceCategory
+         android:key="basic_info_category"
+         android:selectable="false"
+diff --git a/src/com/android/settings/deviceinfo/aboutphone/MyDeviceInfoFragment.java b/src/com/android/settings/deviceinfo/aboutphone/MyDeviceInfoFragment.java
+index e209d85..334c6b3 100644
+--- a/src/com/android/settings/deviceinfo/aboutphone/MyDeviceInfoFragment.java
++++ b/src/com/android/settings/deviceinfo/aboutphone/MyDeviceInfoFragment.java
+@@ -91,7 +91,6 @@ public class MyDeviceInfoFragment extends DashboardFragment
+     @Override
+     public void onStart() {
+         super.onStart();
+-        initHeader();
+     }
+ 
+     @Override
+-- 
+2.43.0
+

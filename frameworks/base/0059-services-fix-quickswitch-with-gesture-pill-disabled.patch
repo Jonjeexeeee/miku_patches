@@ -1,0 +1,37 @@
+From a2cd492a6d5221c95678294b2dbf0d92422f54b0 Mon Sep 17 00:00:00 2001
+From: nift4 <nift4@protonmail.com>
+Date: Mon, 21 Aug 2023 15:33:19 +0200
+Subject: [PATCH 59/74] services: fix quickswitch with gesture pill disabled
+
+Change-Id: Ia2a543eec28c65897a5f3f0b89ebc6b6028a29a1
+---
+ .../java/com/android/server/wm/RecentTasks.java     | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/services/core/java/com/android/server/wm/RecentTasks.java b/services/core/java/com/android/server/wm/RecentTasks.java
+index 464c1b5f8166..535016dfb006 100644
+--- a/services/core/java/com/android/server/wm/RecentTasks.java
++++ b/services/core/java/com/android/server/wm/RecentTasks.java
+@@ -255,12 +255,13 @@ class RecentTasks {
+                     final boolean isAppWindowTouch = FIRST_APPLICATION_WINDOW <= win.mAttrs.type
+                             && win.mAttrs.type <= LAST_APPLICATION_WINDOW;
+                     if (isAppWindowTouch) {
+-                        final Task stack = mService.getTopDisplayFocusedRootTask();
+-                        final Task topTask = stack != null ? stack.getTopMostTask() : null;
+-                        ProtoLog.i(WM_DEBUG_TASKS, "Resetting frozen recents task list"
+-                                + " reason=app touch win=%s x=%d y=%d insetFrame=%s", win, x, y,
+-                                mTmpRect);
+-                        resetFreezeTaskListReordering(topTask);
++                        // If we quickswitch while having gesture pill disabled, navbar height
++                        // is 0dp, which means the quickswitch start touch is inside app window
++                        // as well. To solve this, we defer resetting the freeze 500ms into the
++                        // future and if Launcher3 sends a freeze notice again, this app touch
++                        // effectively gets ignored when removeCallbacks() removes this runnable.
++                        mService.mH.removeCallbacks(mResetFreezeTaskListOnTimeoutRunnable);
++                        mService.mH.postDelayed(mResetFreezeTaskListOnTimeoutRunnable, 500);
+                     }
+                 }
+             }, null).recycleOnUse());
+-- 
+2.43.0
+

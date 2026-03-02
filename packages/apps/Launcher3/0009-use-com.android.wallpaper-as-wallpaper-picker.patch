@@ -1,0 +1,25 @@
+From 7f2a706d74004716539c46fa264ec4d246fdd1b8 Mon Sep 17 00:00:00 2001
+From: Daniel Micay <danielmicay@gmail.com>
+Date: Sat, 9 Oct 2021 05:04:58 -0400
+Subject: [PATCH 09/12] use com.android.wallpaper as wallpaper picker
+
+---
+ res/values/config.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/res/values/config.xml b/res/values/config.xml
+index 31b47da..4617bf0 100644
+--- a/res/values/config.xml
++++ b/res/values/config.xml
+@@ -76,7 +76,7 @@
+     <string name="taskbar_edu_tooltip_controller_class" translatable="false"></string>
+ 
+     <!-- Default packages -->
+-    <string name="wallpaper_picker_package" translatable="false"></string>
++    <string name="wallpaper_picker_package" translatable="false">com.android.wallpaper</string>
+     <string name="local_colors_extraction_class" translatable="false"></string>
+     <string name="search_session_manager_class" translatable="false"></string>
+ 
+-- 
+2.43.0
+

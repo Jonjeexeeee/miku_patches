@@ -1,0 +1,27 @@
+From 955738f54f82ab82773da9858e9d2c4a7f26d98a Mon Sep 17 00:00:00 2001
+From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
+Date: Fri, 15 Sep 2023 10:03:16 +0300
+Subject: [PATCH 23/33] hide the "Storage manager" toggle from Storage screen
+
+"Storage manager" is supposed to automatically remove backed up photos and videos.
+This functionality is not implemented in AOSP, i.e. this toggle doesn't actually work.
+---
+ res/values/config.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/res/values/config.xml b/res/values/config.xml
+index a80b127..e17f067 100644
+--- a/res/values/config.xml
++++ b/res/values/config.xml
+@@ -611,7 +611,7 @@
+     <string name="config_other_storage_category_uri" translatable="false">content://com.android.providers.media.documents/root/others_root</string>
+ 
+     <!-- Whether to show Smart Storage toggle -->
+-    <bool name="config_show_smart_storage_toggle">true</bool>
++    <bool name="config_show_smart_storage_toggle">false</bool>
+ 
+     <!-- Display settings screen, Color mode options. Must be the same length and order as
+          config_color_mode_options_values below. Only the values that also appear in
+-- 
+2.43.0
+

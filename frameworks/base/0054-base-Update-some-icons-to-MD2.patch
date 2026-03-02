@@ -1,0 +1,663 @@
+From f53015d0385cf847b5884e6642f7b9db060834be Mon Sep 17 00:00:00 2001
+From: Anushek Prasal <anushekprasal@gmail.com>
+Date: Mon, 23 Sep 2019 22:13:27 +0530
+Subject: [PATCH 54/74] base: Update some icons to MD2
+
+Signed-off-by: Anushek Prasal <anushekprasal@gmail.com>
+Signed-off-by: Pranav Vashi <neobuddy89@gmail.com>
+---
+ core/res/res/drawable/ic_account_circle.xml   |   5 +---
+ core/res/res/drawable/ic_audio_media.xml      |   2 +-
+ core/res/res/drawable/ic_audio_media_mute.xml |   4 +--
+ core/res/res/drawable/ic_audio_ring_notif.xml |   5 +++-
+ .../res/drawable/ic_audio_ring_notif_mute.xml |   8 +++++-
+ core/res/res/drawable/ic_audio_vol.xml        |   6 ++---
+ core/res/res/drawable/ic_audio_vol_mute.xml   |   6 ++---
+ core/res/res/drawable/ic_battery.xml          |   2 +-
+ .../res/drawable/ic_bt_headphones_a2dp.xml    |   3 +--
+ core/res/res/drawable/ic_bt_headset_hfp.xml   |   4 +--
+ core/res/res/drawable/ic_bt_pointing_hid.xml  |   3 +--
+ core/res/res/drawable/ic_doc_folder.xml       |   2 +-
+ core/res/res/drawable/ic_eject_24dp.xml       |   5 +---
+ core/res/res/drawable/ic_file_copy.xml        |   2 +-
+ core/res/res/drawable/ic_folder_24dp.xml      |   6 ++---
+ core/res/res/drawable/ic_lock_lockdown.xml    |   2 +-
+ core/res/res/drawable/ic_lockscreen_ime.xml   |   3 +--
+ .../res/drawable/ic_notification_alert.xml    |   5 +---
+ .../res/drawable/ic_notifications_alerted.xml |   5 +++-
+ core/res/res/drawable/ic_perm_device_info.xml |   6 ++---
+ core/res/res/drawable/ic_phone.xml            |   5 +---
+ core/res/res/drawable/ic_print.xml            |   5 +++-
+ core/res/res/drawable/ic_print_error.xml      |   2 +-
+ .../res/drawable/ic_qs_night_display_on.xml   |   2 +-
+ core/res/res/drawable/ic_sd_card_48dp.xml     |   4 +--
+ core/res/res/drawable/ic_settings_print.xml   |   5 +++-
+ .../drawable/ic_voice_search_api_material.xml |   5 +++-
+ core/res/res/drawable/perm_group_call_log.xml |   2 +-
+ .../res/drawable/perm_group_phone_calls.xml   |   5 +---
+ .../res/drawable/ic_smartphone.xml            |   4 +--
+ .../res/drawable-hdpi/ic_camera_alt_24dp.png  | Bin 407 -> 0 bytes
+ .../res/drawable-mdpi/ic_camera_alt_24dp.png  | Bin 286 -> 0 bytes
+ .../res/drawable-xhdpi/ic_camera_alt_24dp.png | Bin 486 -> 0 bytes
+ .../drawable-xxhdpi/ic_camera_alt_24dp.png    | Bin 736 -> 0 bytes
+ .../drawable-xxxhdpi/ic_camera_alt_24dp.png   | Bin 930 -> 0 bytes
+ .../res/drawable/ic_camera_alt_24dp.xml       |  25 ++++++++++++++++++
+ .../res/drawable/ic_volume_bt_sco.xml         |   5 +---
+ .../SystemUI/res/drawable/ic_volume_media.xml |   2 +-
+ .../res/drawable/ic_volume_media_mute.xml     |   6 ++++-
+ 39 files changed, 93 insertions(+), 68 deletions(-)
+ delete mode 100644 packages/SystemUI/res/drawable-hdpi/ic_camera_alt_24dp.png
+ delete mode 100644 packages/SystemUI/res/drawable-mdpi/ic_camera_alt_24dp.png
+ delete mode 100644 packages/SystemUI/res/drawable-xhdpi/ic_camera_alt_24dp.png
+ delete mode 100644 packages/SystemUI/res/drawable-xxhdpi/ic_camera_alt_24dp.png
+ delete mode 100644 packages/SystemUI/res/drawable-xxxhdpi/ic_camera_alt_24dp.png
+ create mode 100644 packages/SystemUI/res/drawable/ic_camera_alt_24dp.xml
+
+diff --git a/core/res/res/drawable/ic_account_circle.xml b/core/res/res/drawable/ic_account_circle.xml
+index 71691add7322..b83598c51fb7 100644
+--- a/core/res/res/drawable/ic_account_circle.xml
++++ b/core/res/res/drawable/ic_account_circle.xml
+@@ -20,8 +20,5 @@ Copyright (C) 2014 The Android Open Source Project
+         android:viewportHeight="24">
+     <path
+         android:fillColor="#FFFFFFFF"
+-        android:pathData="M12,2C6.48,2 2,6.48 2,12c0,5.52 4.48,10 10,10c5.52,0 10,-4.48 10,-10C22,6.48 17.52,2 12,2zM18.36,16.83c-1.43,-1.74 -4.9,-2.33 -6.36,-2.33s-4.93,0.59 -6.36,2.33C4.62,15.49 4,13.82 4,12c0,-4.41 3.59,-8 8,-8c4.41,0 8,3.59 8,8C20,13.82 19.38,15.49 18.36,16.83z"/>
+-    <path
+-        android:fillColor="#FFFFFFFF"
+-        android:pathData="M12,6c-1.94,0 -3.5,1.56 -3.5,3.5S10.06,13 12,13c1.94,0 3.5,-1.56 3.5,-3.5S13.94,6 12,6z"/>
++        android:pathData="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M7.07,18.28C7.5,17.38 10.12,16.5 12,16.5C13.88,16.5 16.5,17.38 16.93,18.28C15.57,19.36 13.86,20 12,20C10.14,20 8.43,19.36 7.07,18.28M18.36,16.83C16.93,15.09 13.46,14.5 12,14.5C10.54,14.5 7.07,15.09 5.64,16.83C4.62,15.5 4,13.82 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,13.82 19.38,15.5 18.36,16.83M12,6C10.06,6 8.5,7.56 8.5,9.5C8.5,11.44 10.06,13 12,13C13.94,13 15.5,11.44 15.5,9.5C15.5,7.56 13.94,6 12,6M12,11A1.5,1.5 0 0,1 10.5,9.5A1.5,1.5 0 0,1 12,8A1.5,1.5 0 0,1 13.5,9.5A1.5,1.5 0 0,1 12,11Z" />
+ </vector>
+diff --git a/core/res/res/drawable/ic_audio_media.xml b/core/res/res/drawable/ic_audio_media.xml
+index 4ef5340138b1..fd3c0deb75b6 100644
+--- a/core/res/res/drawable/ic_audio_media.xml
++++ b/core/res/res/drawable/ic_audio_media.xml
+@@ -22,7 +22,7 @@
+ 
+     <path
+         android:fillColor="@color/black"
+-        android:pathData="M12.0,3.0l0.0,9.28c-0.47,-0.17 -0.97,-0.28 -1.5,-0.28C8.01,12.0 6.0,14.01 6.0,16.5S8.01,21.0 10.5,21.0c2.31,0.0 4.2,-1.75 4.45,-4.0L15.0,17.0L15.0,6.0l4.0,0.0L19.0,3.0l-7.0,0.0z" />
++        android:pathData="M12,3l0.01,10.55c-0.59,-0.34 -1.27,-0.55 -2,-0.55C7.79,13 6,14.79 6,17c0,2.21 1.79,4 4.01,4S14,19.21 14,17V7h4V3H12zM10.01,19c-1.1,0 -2,-0.9 -2,-2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2C12.01,18.1 11.11,19 10.01,19z"/>
+ 
+ </vector>
+ 
+diff --git a/core/res/res/drawable/ic_audio_media_mute.xml b/core/res/res/drawable/ic_audio_media_mute.xml
+index 2be6dc42af4d..210aee81451c 100644
+--- a/core/res/res/drawable/ic_audio_media_mute.xml
++++ b/core/res/res/drawable/ic_audio_media_mute.xml
+@@ -22,10 +22,10 @@
+ 
+     <path
+         android:fillColor="@color/black"
+-        android:pathData="M15.0,6.0l4.0,0.0L19.0,3.0l-7.0,0.0l0.0,5.6l3.0,3.0C15.0,8.8 15.0,6.0 15.0,6.0z" />
++        android:pathData="M21.19,21.19L14,14l-2,-2l-9.2,-9.2L1.39,4.22l8.79,8.79c-0.06,0 -0.12,-0.01 -0.18,-0.01C7.79,13 6,14.79 6,17c0,2.21 1.79,4 4.01,4S14,19.21 14,17v-0.17l5.78,5.78L21.19,21.19zM10.01,19c-1.1,0 -2,-0.9 -2,-2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2C12.01,18.1 11.11,19 10.01,19z"/>
+     <path
+         android:fillColor="@color/black"
+-        android:pathData="M4.8,3.9L3.5,5.1l6.9,6.9C8.0,12.1 6.0,14.0 6.0,16.5C6.0,19.0 8.0,21.0 10.5,21.0c2.7,0.0 4.5,-2.3 4.5,-4.3c0.0,0.0 0.0,-0.1 0.0,-0.1l4.0,4.0l1.3,-1.3L4.8,3.9z" />
++        android:pathData="M14,11.17l0,-4.17l4,0l0,-4l-6,0l0,6.17z"/>
+ 
+ </vector>
+ 
+diff --git a/core/res/res/drawable/ic_audio_ring_notif.xml b/core/res/res/drawable/ic_audio_ring_notif.xml
+index 54c4074771c2..47a08966aec2 100644
+--- a/core/res/res/drawable/ic_audio_ring_notif.xml
++++ b/core/res/res/drawable/ic_audio_ring_notif.xml
+@@ -22,5 +22,8 @@ Copyright (C) 2014 The Android Open Source Project
+ 
+     <path
+         android:fillColor="@color/black"
+-        android:pathData="M11.5,22.0c1.1,0.0 2.0,-0.9 2.0,-2.0l-4.0,0.0C9.5,21.1 10.4,22.0 11.5,22.0zM18.0,16.0l0.0,-5.5c0.0,-3.1 -2.1,-5.6 -5.0,-6.3L13.0,3.5C13.0,2.7 12.3,2.0 11.5,2.0C10.7,2.0 10.0,2.7 10.0,3.5l0.0,0.7c-2.9,0.7 -5.0,3.2 -5.0,6.3L5.0,16.0l-2.0,2.0l0.0,1.0l17.0,0.0l0.0,-1.0L18.0,16.0z"/>
++        android:pathData="M18,17v-6c0,-3.07 -1.63,-5.64 -4.5,-6.32V4c0,-0.83 -0.67,-1.5 -1.5,-1.5S10.5,3.17 10.5,4v0.68C7.64,5.36 6,7.92 6,11v6H4v2h10h0.38H20v-2H18zM16,17H8v-6c0,-2.48 1.51,-4.5 4,-4.5s4,2.02 4,4.5V17z"/>
++    <path
++        android:fillColor="@color/black"
++        android:pathData="M12,22c1.1,0 2,-0.9 2,-2h-4C10,21.1 10.9,22 12,22z"/>
+ </vector>
+diff --git a/core/res/res/drawable/ic_audio_ring_notif_mute.xml b/core/res/res/drawable/ic_audio_ring_notif_mute.xml
+index b5915207b7f1..c838fe245d11 100644
+--- a/core/res/res/drawable/ic_audio_ring_notif_mute.xml
++++ b/core/res/res/drawable/ic_audio_ring_notif_mute.xml
+@@ -22,5 +22,11 @@ Copyright (C) 2014 The Android Open Source Project
+ 
+     <path
+         android:fillColor="@color/black"
+-        android:pathData="M11.5,22.0c1.1,0.0 2.0,-0.9 2.0,-2.0l-4.0,0.0C9.5,21.1 10.4,22.0 11.5,22.0zM18.0,10.5c0.0,-3.1 -2.1,-5.6 -5.0,-6.3L13.0,3.5C13.0,2.7 12.3,2.0 11.5,2.0C10.7,2.0 10.0,2.7 10.0,3.5l0.0,0.7C9.5,4.3 9.0,4.5 8.6,4.7l9.4,9.4L18.0,10.5zM17.7,19.0l2.0,2.0l1.3,-1.3L4.3,3.0L3.0,4.3l2.9,2.9C5.3,8.2 5.0,9.3 5.0,10.5L5.0,16.0l-2.0,2.0l0.0,1.0L17.7,19.0z" />
++        android:pathData="M12,22c1.1,0 2,-0.9 2,-2h-4C10,21.1 10.9,22 12,22z"/>
++    <path
++        android:fillColor="@color/black"
++        android:pathData="M16,16L2.81,2.81L1.39,4.22l4.85,4.85C6.09,9.68 6,10.33 6,11v6H4v2h12.17l3.61,3.61l1.41,-1.41L16,16zM8,17c0,0 0.01,-6.11 0.01,-6.16L14.17,17H8z"/>
++    <path
++        android:fillColor="@color/black"
++        android:pathData="M12,6.5c2.49,0 4,2.02 4,4.5v2.17l2,2V11c0,-3.07 -1.63,-5.64 -4.5,-6.32V4c0,-0.83 -0.67,-1.5 -1.5,-1.5S10.5,3.17 10.5,4v0.68C9.72,4.86 9.05,5.2 8.46,5.63L9.93,7.1C10.51,6.73 11.2,6.5 12,6.5z"/>
+ </vector>
+diff --git a/core/res/res/drawable/ic_audio_vol.xml b/core/res/res/drawable/ic_audio_vol.xml
+index fc216e5b699a..f66c316b897e 100644
+--- a/core/res/res/drawable/ic_audio_vol.xml
++++ b/core/res/res/drawable/ic_audio_vol.xml
+@@ -16,10 +16,10 @@ Copyright (C) 2014 The Android Open Source Project
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
+         android:width="32.0dp"
+         android:height="32.0dp"
+-        android:viewportWidth="48.0"
+-        android:viewportHeight="48.0"
++        android:viewportWidth="24.0"
++        android:viewportHeight="24.0"
+         android:tint="?attr/colorControlNormal">
+     <path
+         android:fillColor="@color/black"
+-        android:pathData="M6.0,18.0l0.0,12.0l8.0,0.0l10.0,10.0L24.0,8.0L14.0,18.0L6.0,18.0zm27.0,6.0c0.0,-3.53 -2.04,-6.58 -5.0,-8.05l0.0,16.11c2.96,-1.48 5.0,-4.53 5.0,-8.06zM28.0,6.46l0.0,4.13c5.78,1.72 10.0,7.07 10.0,13.41s-4.22,11.69 -10.0,13.41l0.0,4.13c8.01,-1.82 14.0,-8.97 14.0,-17.54S36.01,8.28 28.0,6.46z"/>
++        android:pathData="M3 9v6h4l5 5V4L7 9H3zm7-0.17v6.34L7.83 13H5v-2h2.83L10 8.83zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-0.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89 0.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-0.91 7-4.49 7-8.77 0-4.28-2.99-7.86-7-8.77z" />
+ </vector>
+diff --git a/core/res/res/drawable/ic_audio_vol_mute.xml b/core/res/res/drawable/ic_audio_vol_mute.xml
+index 7cf604c614be..d102676fe126 100644
+--- a/core/res/res/drawable/ic_audio_vol_mute.xml
++++ b/core/res/res/drawable/ic_audio_vol_mute.xml
+@@ -16,10 +16,10 @@ Copyright (C) 2014 The Android Open Source Project
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
+         android:width="32.0dp"
+         android:height="32.0dp"
+-        android:viewportWidth="48.0"
+-        android:viewportHeight="48.0"
++        android:viewportWidth="24.0"
++        android:viewportHeight="24.0"
+         android:tint="?attr/colorControlNormal">
+     <path
+         android:fillColor="@color/black"
+-        android:pathData="M33.0,24.0c0.0,-3.53 -2.04,-6.58 -5.0,-8.05l0.0,4.42l4.91,4.91c0.06,-0.42 0.09,-0.85 0.09,-1.28zm5.0,0.0c0.0,1.88 -0.41,3.65 -1.08,5.28l3.03,3.03C41.25,29.82 42.0,27.0 42.0,24.0c0.0,-8.56 -5.99,-15.72 -14.0,-17.54l0.0,4.13c5.78,1.72 10.0,7.07 10.0,13.41zM8.55,6.0L6.0,8.55 15.45,18.0L6.0,18.0l0.0,12.0l8.0,0.0l10.0,10.0L24.0,26.55l8.51,8.51c-1.34,1.03 -2.85,1.86 -4.51,2.36l0.0,4.13c2.75,-0.63 5.26,-1.89 7.37,-3.62L39.45,42.0 42.0,39.45l-18.0,-18.0L8.55,6.0zM24.0,8.0l-4.18,4.18L24.0,16.36L24.0,8.0z"/>
++        android:pathData="M4.34 2.93L2.93 4.34 7.29 8.7 7 9H3v6h4l5 5v-6.59l4.18 4.18c-0.65 0.49 -1.38 0.88 -2.18 1.11v2.06c1.34-0.3 2.57-0.92 3.61-1.75l2.05 2.05 1.41-1.41L4.34 2.93zM10 15.17L7.83 13H5v-2h2.83l0.88-0.88L10 11.41v3.76zM19 12c0 0.82-0.15 1.61-0.41 2.34l1.53 1.53c0.56-1.17 0.88 -2.48 0.88 -3.87 0-4.28-2.99-7.86-7-8.77v2.06c2.89 0.86 5 3.54 5 6.71zm-7-8l-1.88 1.88L12 7.76zm4.5 8c0-1.77-1.02-3.29-2.5-4.03v1.79l2.48 2.48c0.01-0.08 0.02 -0.16 0.02 -0.24z" />
+ </vector>
+diff --git a/core/res/res/drawable/ic_battery.xml b/core/res/res/drawable/ic_battery.xml
+index bd40f4df505e..318d125ed256 100644
+--- a/core/res/res/drawable/ic_battery.xml
++++ b/core/res/res/drawable/ic_battery.xml
+@@ -21,5 +21,5 @@
+         android:tint="?android:attr/colorControlNormal">
+     <path
+         android:fillColor="#FF000000"
+-        android:pathData="M15.67,4H14V2h-4v2H8.33C7.6,4 7,4.6 7,5.33v15.33C7,21.4 7.6,22 8.33,22h7.33c0.74,0 1.34,-0.6 1.34,-1.33V5.33C17,4.6 16.4,4 15.67,4z"/>
++        android:pathData="M16,20H8V6H16M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z" />
+ </vector>
+diff --git a/core/res/res/drawable/ic_bt_headphones_a2dp.xml b/core/res/res/drawable/ic_bt_headphones_a2dp.xml
+index 32f39a39754f..aa53b61387fb 100644
+--- a/core/res/res/drawable/ic_bt_headphones_a2dp.xml
++++ b/core/res/res/drawable/ic_bt_headphones_a2dp.xml
+@@ -21,6 +21,5 @@
+     android:tint="?android:attr/colorControlNormal">
+     <path
+         android:fillColor="#FF000000"
+-        android:pathData="M12,1c-4.97,0 -9,4.03 -9,9v7c0,1.66 1.34,3 3,3h3v-8H5v-2c0,-3.87
+-            3.13,-7 7,-7s7,3.13 7,7v2h-4v8h3c1.66,0 3,-1.34 3,-3v-7c0,-4.97 -4.03,-9 -9,-9z"/>
++        android:pathData="M19,15v3c0,0.55 -0.45,1 -1,1h-1v-4h2M7,15v4H6c-0.55,0 -1,-0.45 -1,-1v-3h2m5,-13c-4.97,0 -9,4.03 -9,9v7c0,1.66 1.34,3 3,3h3v-8H5v-2c0,-3.87 3.13,-7 7,-7s7,3.13 7,7v2h-4v8h3c1.66,0 3,-1.34 3,-3v-7c0,-4.97 -4.03,-9 -9,-9z" />
+ </vector>
+\ No newline at end of file
+diff --git a/core/res/res/drawable/ic_bt_headset_hfp.xml b/core/res/res/drawable/ic_bt_headset_hfp.xml
+index e43fe39409af..f2066ed7c6cd 100644
+--- a/core/res/res/drawable/ic_bt_headset_hfp.xml
++++ b/core/res/res/drawable/ic_bt_headset_hfp.xml
+@@ -21,7 +21,5 @@
+     android:tint="?android:attr/colorControlNormal">
+     <path
+         android:fillColor="#FF000000"
+-        android:pathData="M12,1c-4.97,0 -9,4.03 -9,9v7c0,1.66 1.34,3 3,3h3v-8H5v-2c0,-3.87
+-            3.13,-7 7,-7s7,3.13 7,7v2h-4v8h4v1h-7v2h6c1.66,0 3,-1.34 3,-3V10c0,-4.97 -4.03,-9
+-            -9,-9z"/>
++        android:pathData="M12,1c-4.97,0 -9,4.03 -9,9v7c0,1.66 1.34,3 3,3h3v-8H5v-1.71C5,6.45 7.96,3.11 11.79,3C15.76,2.89 19,6.06 19,10v2h-4v8h4v1h-6v2h6c1.1,0 2,-0.9 2,-2V10C21,5.03 16.97,1 12,1zM7,14v4H6c-0.55,0 -1,-0.45 -1,-1v-3H7zM19,18h-2v-4h2V18z" />
+ </vector>
+\ No newline at end of file
+diff --git a/core/res/res/drawable/ic_bt_pointing_hid.xml b/core/res/res/drawable/ic_bt_pointing_hid.xml
+index de97e249789f..470d1528b4fb 100644
+--- a/core/res/res/drawable/ic_bt_pointing_hid.xml
++++ b/core/res/res/drawable/ic_bt_pointing_hid.xml
+@@ -21,6 +21,5 @@
+     android:tint="?android:attr/colorControlNormal">
+     <path
+         android:fillColor="#FF000000"
+-        android:pathData="M13,1.07L13,9h7c0,-4.08 -3.05,-7.44 -7,-7.93zM4,15c0,4.42
+-            3.58,8 8,8s8,-3.58 8,-8v-4L4,11v4zM11,1.07C7.05,1.56 4,4.92 4,9h7L11,1.07z"/>
++        android:pathData="M20 9c-0.04-4.39-3.6-7.93-8-7.93S4.04 4.61 4 9v6c0 4.42 3.58 8 8 8s8-3.58 8-8V9zm-2 0h-5V3.16c2.81 0.47 4.96 2.9 5 5.84zm-7-5.84V9H6c0.04-2.94 2.19-5.37 5-5.84zM18 15c0 3.31-2.69 6-6 6s-6-2.69-6-6v-4h12v4z" />
+ </vector>
+\ No newline at end of file
+diff --git a/core/res/res/drawable/ic_doc_folder.xml b/core/res/res/drawable/ic_doc_folder.xml
+index dcbce010810e..ac29ba665609 100644
+--- a/core/res/res/drawable/ic_doc_folder.xml
++++ b/core/res/res/drawable/ic_doc_folder.xml
+@@ -20,5 +20,5 @@ Copyright (C) 2015 The Android Open Source Project
+         android:viewportHeight="24.0">
+     <path
+         android:fillColor="#FF737373"
+-        android:pathData="M10 4H4c-1.1 0,-1.99.9,-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2,-.9 2,-2V8c0,-1.1,-.9,-2,-2,-2h-8l-2,-2z"/>
++        android:pathData="M20,18H4V8H20M20,6H12L10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6Z" />
+ </vector>
+diff --git a/core/res/res/drawable/ic_eject_24dp.xml b/core/res/res/drawable/ic_eject_24dp.xml
+index 321ee3b6289c..d01461aa0232 100644
+--- a/core/res/res/drawable/ic_eject_24dp.xml
++++ b/core/res/res/drawable/ic_eject_24dp.xml
+@@ -20,8 +20,5 @@ Copyright (C) 2015 The Android Open Source Project
+         android:viewportHeight="24.0">
+     <path
+         android:fillColor="#FF000000"
+-        android:pathData="M6,17h12c0.55,0 1,0.45 1,1v0c0,0.55 -0.45,1 -1,1H6c-0.55,0 -1,-0.45 -1,-1v0C5,17.45 5.45,17 6,17z"/>
+-    <path
+-        android:fillColor="#FF000000"
+-        android:pathData="M11.1,5.48l-5.22,7.83C5.39,14.03 5.91,15 6.78,15h10.44c0.87,0 1.39,-0.97 0.9,-1.69L12.9,5.48C12.47,4.84 11.53,4.84 11.1,5.48z"/>
++        android:pathData="M5,17H19V19H5V17M12,5L5.33,15H18.67L12,5M12,8.6L14.93,13H9.07L12,8.6Z" />
+ </vector>
+diff --git a/core/res/res/drawable/ic_file_copy.xml b/core/res/res/drawable/ic_file_copy.xml
+index d05b55f1279f..01dff735a402 100644
+--- a/core/res/res/drawable/ic_file_copy.xml
++++ b/core/res/res/drawable/ic_file_copy.xml
+@@ -20,6 +20,6 @@
+     android:viewportWidth="24"
+     android:viewportHeight="24">
+   <path
+-      android:pathData="M16,1L4,1c-1.1,0 -2,0.9 -2,2v14h2L4,3h12L16,1zM15,5l6,6v10c0,1.1 -0.9,2 -2,2L7.99,23C6.89,23 6,22.1 6,21l0.01,-14c0,-1.1 0.89,-2 1.99,-2h7zM14,12h5.5L14,6.5L14,12z"
++      android:pathData="M16 1H4c-1.1 0-2 0.9-2 2v14h2V3h12V1zm-1 4H8c-1.1 0-1.99 0.9 -1.99 2L6 21c0 1.1 0.89 2 1.99 2H19c1.1 0 2-0.9 2-2V11l-6-6zM8 21V7h6v5h5v9H8z"
+       android:fillColor="@android:color/white"/>
+ </vector>
+diff --git a/core/res/res/drawable/ic_folder_24dp.xml b/core/res/res/drawable/ic_folder_24dp.xml
+index 9a386ca45e7a..b6d8a1bbf9c6 100644
+--- a/core/res/res/drawable/ic_folder_24dp.xml
++++ b/core/res/res/drawable/ic_folder_24dp.xml
+@@ -16,9 +16,9 @@ Copyright (C) 2015 The Android Open Source Project
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
+         android:width="24dp"
+         android:height="24dp"
+-        android:viewportWidth="48.0"
+-        android:viewportHeight="48.0">
++        android:viewportWidth="24.0"
++        android:viewportHeight="24.0">
+     <path
+         android:fillColor="#FF000000"
+-        android:pathData="M20 8H8c-2.21 0,-3.98 1.79,-3.98 4L4 36c0 2.21 1.79 4 4 4h32c2.21 0 4,-1.79 4,-4V16c0,-2.21,-1.79,-4,-4,-4H24l-4,-4z"/>
++        android:pathData="M20,18H4V8H20M20,6H12L10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6Z" />
+ </vector>
+diff --git a/core/res/res/drawable/ic_lock_lockdown.xml b/core/res/res/drawable/ic_lock_lockdown.xml
+index b9685d3e7cca..6c6a676a6d35 100644
+--- a/core/res/res/drawable/ic_lock_lockdown.xml
++++ b/core/res/res/drawable/ic_lock_lockdown.xml
+@@ -22,5 +22,5 @@ Copyright (C) 2018 The Android Open Source Project
+ 
+     <path
+         android:fillColor="#FF000000"
+-        android:pathData="M18.0,8.0l-1.0,0.0L17.0,6.0c0.0,-2.8 -2.2,-5.0 -5.0,-5.0C9.2,1.0 7.0,3.2 7.0,6.0l0.0,2.0L6.0,8.0c-1.1,0.0 -2.0,0.9 -2.0,2.0l0.0,10.0c0.0,1.1 0.9,2.0 2.0,2.0l12.0,0.0c1.1,0.0 2.0,-0.9 2.0,-2.0L20.0,10.0C20.0,8.9 19.1,8.0 18.0,8.0zM12.0,17.0c-1.1,0.0 -2.0,-0.9 -2.0,-2.0s0.9,-2.0 2.0,-2.0c1.1,0.0 2.0,0.9 2.0,2.0S13.1,17.0 12.0,17.0zM15.1,8.0L8.9,8.0L8.9,6.0c0.0,-1.7 1.4,-3.1 3.1,-3.1c1.7,0.0 3.1,1.4 3.1,3.1L15.1,8.0z"/>
++        android:pathData="M12,17C10.89,17 10,16.1 10,15C10,13.89 10.89,13 12,13A2,2 0 0,1 14,15A2,2 0 0,1 12,17M18,20V10H6V20H18M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6C4.89,22 4,21.1 4,20V10C4,8.89 4.89,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z" />
+ </vector>
+diff --git a/core/res/res/drawable/ic_lockscreen_ime.xml b/core/res/res/drawable/ic_lockscreen_ime.xml
+index 4b81a3c9c460..90492770c5bd 100644
+--- a/core/res/res/drawable/ic_lockscreen_ime.xml
++++ b/core/res/res/drawable/ic_lockscreen_ime.xml
+@@ -21,6 +21,5 @@
+     android:tint="?android:attr/colorControlNormal">
+     <path
+         android:fillColor="#FF000000"
+-        android:pathData="M20,5L4,5c-1.1,0 -1.99,0.9 -1.99,2L2,17c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9
+-            2,-2L22,7c0,-1.1 -0.9,-2 -2,-2zM11,8h2v2h-2L11,8zM11,11h2v2h-2v-2zM8,8h2v2L8,10L8,8zM8,11h2v2L8,13v-2zM7,13L5,13v-2h2v2zM7,10L5,10L5,8h2v2zM16,17L8,17v-2h8v2zM16,13h-2v-2h2v2zM16,10h-2L14,8h2v2zM19,13h-2v-2h2v2zM19,10h-2L17,8h2v2z"/>
++        android:pathData="M4,5A2,2 0 0,0 2,7V17A2,2 0 0,0 4,19H20A2,2 0 0,0 22,17V7A2,2 0 0,0 20,5H4M4,7H20V17H4V7M5,8V10H7V8H5M8,8V10H10V8H8M11,8V10H13V8H11M14,8V10H16V8H14M17,8V10H19V8H17M5,11V13H7V11H5M8,11V13H10V11H8M11,11V13H13V11H11M14,11V13H16V11H14M17,11V13H19V11H17M8,14V16H16V14H8Z" />
+ </vector>
+\ No newline at end of file
+diff --git a/core/res/res/drawable/ic_notification_alert.xml b/core/res/res/drawable/ic_notification_alert.xml
+index c8514acde2ac..f9bd88a9faa7 100644
+--- a/core/res/res/drawable/ic_notification_alert.xml
++++ b/core/res/res/drawable/ic_notification_alert.xml
+@@ -25,9 +25,6 @@ Copyright (C) 2016 The Android Open Source Project
+         android:pathData="M7.1,3.6L5.7,2.2C3.3,4.0 1.7,6.8 1.5,10.0l2.0,0.0C3.7,7.3 5.0,5.0 7.1,3.6z"
+         android:fillColor="#FFFFFFFF"/>
+     <path
+-        android:pathData="M18.5,10.5c0.0,-3.1 -2.1,-5.6 -5.0,-6.3L13.5,3.5C13.5,2.7 12.8,2.0 12.0,2.0s-1.5,0.7 -1.5,1.5l0.0,0.7c-2.9,0.7 -5.0,3.2 -5.0,6.3L5.5,16.0l-2.0,2.0l0.0,1.0l17.0,0.0l0.0,-1.0l-2.0,-2.0L18.5,10.5zM13.0,16.5l-2.0,0.0l0.0,-2.0l2.0,0.0L13.0,16.5zM13.0,12.5l-2.0,0.0l0.0,-6.0l2.0,0.0L13.0,12.5z"
+-        android:fillColor="#FFFFFFFF"/>
+-    <path
+-        android:pathData="M12.0,22.0c1.1,0.0 2.0,-0.9 2.0,-2.0L10.0,20.0C10.0,21.1 10.9,22.0 12.0,22.0z"
++        android:pathData="M10,21H14A2,2 0 0,1 12,23A2,2 0 0,1 10,21M21,19V20H3V19L5,17V11C5,7.9 7.03,5.17 10,4.29V4A2,2 0 0,1 12,2A2,2 0 0,1 14,4V4.29C16.97,5.17 19,7.9 19,11V17L21,19M17,11A5,5 0 0,0 12,6A5,5 0 0,0 7,11V18H17V11M11,8H13V12H11V8M11,14H13V16H11V14Z"
+         android:fillColor="#FFFFFFFF"/>
+ </vector>
+diff --git a/core/res/res/drawable/ic_notifications_alerted.xml b/core/res/res/drawable/ic_notifications_alerted.xml
+index 4bfac37e8408..6bbca37cd48c 100644
+--- a/core/res/res/drawable/ic_notifications_alerted.xml
++++ b/core/res/res/drawable/ic_notifications_alerted.xml
+@@ -19,6 +19,9 @@ Copyright (C) 2018 The Android Open Source Project
+         android:viewportWidth="24.0"
+         android:viewportHeight="24.0">
+     <path
+-        android:pathData="M7.58 4.08L6.15 2.65C3.75 4.48 2.17 7.3 2.03 10.5h2c.15-2.65 1.51-4.97 3.55-6.42zm12.39 6.42h2c-.15-3.2-1.73-6.02-4.12-7.85l-1.42 1.43c2.02 1.45 3.39 3.77 3.54 6.42zM18 11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2v-5zm-6 11c.14 0 .27-.01.4-.04.65-.14 1.18-.58 1.44-1.18.1-.24.15-.5.15-.78h-4c.01 1.1.9 2 2.01 2z"
++        android:pathData="M18,17v-6c0,-3.07 -1.63,-5.64 -4.5,-6.32V4c0,-0.83 -0.67,-1.5 -1.5,-1.5S10.5,3.17 10.5,4v0.68C7.64,5.36 6,7.92 6,11v6H4v2h10h0.38H20v-2H18zM16,17H8v-6c0,-2.48 1.51,-4.5 4,-4.5s4,2.02 4,4.5V17z"
++        android:fillColor="#FF000000" />
++    <path
++        android:pathData="M12,22c1.1,0 2,-0.9 2,-2h-4C10,21.1 10.9,22 12,22z"
+         android:fillColor="#FF000000" />
+ </vector>
+diff --git a/core/res/res/drawable/ic_perm_device_info.xml b/core/res/res/drawable/ic_perm_device_info.xml
+index ef91c74620ac..b546992bd39d 100644
+--- a/core/res/res/drawable/ic_perm_device_info.xml
++++ b/core/res/res/drawable/ic_perm_device_info.xml
+@@ -16,9 +16,9 @@
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
+         android:width="24.0dp"
+         android:height="24.0dp"
+-        android:viewportWidth="48.0"
+-        android:viewportHeight="48.0">
++        android:viewportWidth="24.0"
++        android:viewportHeight="24.0">
+     <path
+         android:fillColor="#FF000000"
+-        android:pathData="M26.0,14.0l-4.0,0.0l0.0,4.0l4.0,0.0l0.0,-4.0zm0.0,8.0l-4.0,0.0l0.0,12.0l4.0,0.0L26.0,22.0zm8.0,-19.98L14.0,2.0c-2.21,0.0 -4.0,1.79 -4.0,4.0l0.0,36.0c0.0,2.21 1.79,4.0 4.0,4.0l20.0,0.0c2.21,0.0 4.0,-1.79 4.0,-4.0L38.0,6.0c0.0,-2.21 -1.79,-3.98 -4.0,-3.98zM34.0,38.0L14.0,38.0L14.0,10.0l20.0,0.0l0.0,28.0z"/>
++        android:pathData="M17,1.01L7,1C5.9,1 5,1.9 5,3v18c0,1.1 0.9,2 2,2h10c1.1,0 2,-0.9 2,-2V3C19,1.9 18.1,1.01 17,1.01zM17,21H7v-1h10V21zM17,18H7V6h10V18zM7,4V3h10v1H7zM11,7h2v2h-2V7zM11,11h2v6h-2V11z"/>
+ </vector>
+diff --git a/core/res/res/drawable/ic_phone.xml b/core/res/res/drawable/ic_phone.xml
+index be9b094134c8..27ada123149f 100644
+--- a/core/res/res/drawable/ic_phone.xml
++++ b/core/res/res/drawable/ic_phone.xml
+@@ -22,8 +22,5 @@
+     android:autoMirrored="true">
+     <path
+         android:fillColor="#FF000000"
+-        android:pathData="M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36
+-            1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1
+-            -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45
+-            0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z"/>
++        android:pathData="M6.54 5c0.06 0.89 0.21 1.76 0.45 2.59l-1.2 1.2c-0.41-1.2-0.67-2.47-0.76-3.79h1.51m9.86 12.02c0.85 0.24 1.72 0.39 2.6 0.45 v1.49c-1.32-0.09-2.59-0.35-3.8-0.75l1.2-1.19M7.5 3H4c-0.55 0-1 0.45-1 1 0 9.39 7.61 17 17 17 0.55 0 1-0.45 1-1v-3.49c0-0.55-0.45-1-1-1-1.24 0-2.45-0.2-3.57-0.57-0.1-0.04-0.21-0.05-0.31-0.05-0.26 0-0.51 0.1 -0.71 0.29 l-2.2 2.2c-2.83-1.45-5.15-3.76-6.59-6.59l2.2-2.2c0.28-0.28 0.36 -0.67 0.25 -1.02C8.7 6.45 8.5 5.25 8.5 4c0-0.55-0.45-1-1-1z" />
+ </vector>
+\ No newline at end of file
+diff --git a/core/res/res/drawable/ic_print.xml b/core/res/res/drawable/ic_print.xml
+index 7aa251300448..b72b4d02946e 100644
+--- a/core/res/res/drawable/ic_print.xml
++++ b/core/res/res/drawable/ic_print.xml
+@@ -21,6 +21,9 @@
+     android:viewportWidth="24.0"
+     android:viewportHeight="24.0">
+     <path
+-        android:pathData="M19,8L5,8c-1.66,0 -3,1.34 -3,3v6h4v4h12v-4h4v-6c0,-1.66 -1.34,-3 -3,-3zM16,19L8,19v-5h8v5zM19,12c-0.55,0 -1,-0.45 -1,-1s0.45,-1 1,-1 1,0.45 1,1 -0.45,1 -1,1zM18,3L6,3v4h12L18,3z"
++        android:pathData="M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zM8 5h8v3H8V5zm8 12v2H8v-4h8v2zm2-2v-2H6v2H4v-4c0-0.55 0.45 -1 1-1h14c0.55 0 1 0.45 1 1v4h-2z"
++        android:fillColor="#FFFFFF"/>
++    <path
++        android:pathData="M 18 10.5 C 18.5522847498 10.5 19 10.9477152502 19 11.5 C 19 12.0522847498 18.5522847498 12.5 18 12.5 C 17.4477152502 12.5 17 12.0522847498 17 11.5 C 17 10.9477152502 17.4477152502 10.5 18 10.5 Z"
+         android:fillColor="#FFFFFF"/>
+ </vector>
+\ No newline at end of file
+diff --git a/core/res/res/drawable/ic_print_error.xml b/core/res/res/drawable/ic_print_error.xml
+index 37e51527e399..999e92e39e07 100644
+--- a/core/res/res/drawable/ic_print_error.xml
++++ b/core/res/res/drawable/ic_print_error.xml
+@@ -21,6 +21,6 @@
+     android:viewportWidth="24.0"
+     android:viewportHeight="24.0">
+     <path
+-        android:pathData="M15.73,3L8.27,3L3,8.27v7.46L8.27,21h7.46L21,15.73L21,8.27L15.73,3zM12,17.3c-0.72,0 -1.3,-0.58 -1.3,-1.3 0,-0.72 0.58,-1.3 1.3,-1.3 0.72,0 1.3,0.58 1.3,1.3 0,0.72 -0.58,1.3 -1.3,1.3zM13,13h-2L11,7h2v6z"
++        android:pathData="M8.27,3L3,8.27V15.73L8.27,21H15.73C17.5,19.24 21,15.73 21,15.73V8.27L15.73,3M9.1,5H14.9L19,9.1V14.9L14.9,19H9.1L5,14.9V9.1M11,15H13V17H11V15M11,7H13V13H11V7"
+         android:fillColor="#FFFFFF"/>
+ </vector>
+\ No newline at end of file
+diff --git a/core/res/res/drawable/ic_qs_night_display_on.xml b/core/res/res/drawable/ic_qs_night_display_on.xml
+index a4755ee256e2..68004f168f2e 100644
+--- a/core/res/res/drawable/ic_qs_night_display_on.xml
++++ b/core/res/res/drawable/ic_qs_night_display_on.xml
+@@ -21,6 +21,6 @@
+ 
+     <path
+         android:fillColor="#FFFFFF"
+-        android:pathData="M6.28,4.81c0,0.16,0.01,0.32,0.02,0.48c0.38,6.58,5.83,12.03,12.41,12.41c0.16,0.01,0.32,0.02,0.47,0.02 c-1.58,1.2-3.53,1.88-5.56,1.88c-0.46,0-0.93-0.03-1.4-0.1c-3.96-0.58-7.13-3.75-7.71-7.71C4.13,9.24,4.8,6.75,6.28,4.81 M8.27,0.6 c-0.08,0-0.17,0.02-0.25,0.07c-3.8,2.2-6.2,6.56-5.49,11.4c0.7,4.82,4.59,8.7,9.4,9.4c0.57,0.08,1.13,0.12,1.69,0.12 c4.15,0,7.78-2.26,9.72-5.62c0.2-0.35-0.07-0.76-0.44-0.76c-0.05,0-0.1,0.01-0.15,0.02c-1.03,0.31-2.12,0.48-3.25,0.48 c-0.22,0-0.44-0.01-0.67-0.02C13.23,15.38,8.62,10.77,8.29,5.17C8.21,3.81,8.38,2.49,8.75,1.26C8.86,0.91,8.59,0.6,8.27,0.6 L8.27,0.6z" />
++        android:pathData="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z" />
+ </vector>
+ 
+diff --git a/core/res/res/drawable/ic_sd_card_48dp.xml b/core/res/res/drawable/ic_sd_card_48dp.xml
+index 10fd12054820..d0729fe39533 100644
+--- a/core/res/res/drawable/ic_sd_card_48dp.xml
++++ b/core/res/res/drawable/ic_sd_card_48dp.xml
+@@ -16,8 +16,8 @@ Copyright (C) 2015 The Android Open Source Project
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
+         android:width="48dp"
+         android:height="48dp"
+-        android:viewportWidth="48.0"
+-        android:viewportHeight="48.0">
++        android:viewportWidth="24.0"
++        android:viewportHeight="24.0">
+     <path
+         android:fillColor="?android:attr/colorAccent"
+         android:pathData="M36 4H20L8.04 16 8 40c0 2.2 1.8 4 4 4h24c2.2 0 4,-1.8 4,-4V8c0,-2.2,-1.8,-4,-4,-4zM24 16h-4V8h4v8zm6 0h-4V8h4v8zm6 0h-4V8h4v8z"/>
+diff --git a/core/res/res/drawable/ic_settings_print.xml b/core/res/res/drawable/ic_settings_print.xml
+index 68b627cf4dc9..b77e6ba0f2d8 100644
+--- a/core/res/res/drawable/ic_settings_print.xml
++++ b/core/res/res/drawable/ic_settings_print.xml
+@@ -21,5 +21,8 @@
+         android:tint="?android:attr/colorControlNormal">
+     <path
+         android:fillColor="#FF000000"
+-        android:pathData="M19,8h-1V3H6v5H5c-1.66,0 -3,1.34 -3,3v6h4v4h12v-4h4v-6C22,9.34 20.66,8 19,8zM16,19H8v-4h8V19zM16,8H8V5h8V8zM18,12.5c-0.55,0 -1,-0.45 -1,-1s0.45,-1 1,-1s1,0.45 1,1S18.55,12.5 18,12.5z"/>
++        android:pathData="M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zM8 5h8v3H8V5zm8 12v2H8v-4h8v2zm2-2v-2H6v2H4v-4c0-0.55 0.45 -1 1-1h14c0.55 0 1 0.45 1 1v4h-2z" />
++    <path
++        android:fillColor="#FF000000"
++        android:pathData="M 18 10.5 C 18.5522847498 10.5 19 10.9477152502 19 11.5 C 19 12.0522847498 18.5522847498 12.5 18 12.5 C 17.4477152502 12.5 17 12.0522847498 17 11.5 C 17 10.9477152502 17.4477152502 10.5 18 10.5 Z" />
+ </vector>
+diff --git a/core/res/res/drawable/ic_voice_search_api_material.xml b/core/res/res/drawable/ic_voice_search_api_material.xml
+index a02621820b62..5aa5b56faa2d 100644
+--- a/core/res/res/drawable/ic_voice_search_api_material.xml
++++ b/core/res/res/drawable/ic_voice_search_api_material.xml
+@@ -20,6 +20,9 @@ Copyright (C) 2014 The Android Open Source Project
+         android:viewportHeight="24.0"
+         android:tint="?attr/colorControlNormal">
+     <path
+-        android:pathData="M12,14c1.7,0 3,-1.3 3,-3l0,-6c0,-1.7 -1.3,-3 -3,-3c-1.7,0 -3,1.3 -3,3l0,6C9,12.7 10.3,14 12,14zM17.299999,11c0,3 -2.5,5.1 -5.3,5.1c-2.8,0 -5.3,-2.1 -5.3,-5.1L5,11c0,3.4 2.7,6.2 6,6.7L11,21l2,0l0,-3.3c3.3,-0.5 6,-3.3 6,-6.7L17.299999,11.000001z"
++        android:pathData="M12,14c1.66,0 3,-1.34 3,-3V5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v6C9,12.66 10.34,14 12,14zM11,5c0,-0.55 0.45,-1 1,-1s1,0.45 1,1v6c0,0.55 -0.45,1 -1,1s-1,-0.45 -1,-1V5z"
++        android:fillColor="@color/white"/>
++    <path
++        android:pathData="M17,11c0,2.76 -2.24,5 -5,5s-5,-2.24 -5,-5H5c0,3.53 2.61,6.43 6,6.92V21h2v-3.08c3.39,-0.49 6,-3.39 6,-6.92H17z"
+         android:fillColor="@color/white"/>
+ </vector>
+diff --git a/core/res/res/drawable/perm_group_call_log.xml b/core/res/res/drawable/perm_group_call_log.xml
+index a37ed88bebfc..e60770f7b160 100644
+--- a/core/res/res/drawable/perm_group_call_log.xml
++++ b/core/res/res/drawable/perm_group_call_log.xml
+@@ -23,7 +23,7 @@
+         android:viewportHeight="24.0">
+     <path
+         android:fillColor="#000000"
+-        android:pathData="M16.01,14.48l-2.62,2.62c-2.75,-1.49 -5.01,-3.75 -6.5,-6.5l2.62,-2.62c0.24,-0.24 0.34,-0.58 0.27,-0.9L9.13,3.82c-0.09,-0.47 -0.5,-0.8 -0.98,-0.8L4,3.01c-0.56,0 -1.03,0.47 -1,1.03c0.17,2.91 1.04,5.63 2.43,8.01c1.57,2.69 3.81,4.93 6.5,6.5c2.38,1.39 5.1,2.26 8.01,2.43c0.56,0.03 1.03,-0.44 1.03,-1v-4.15c0,-0.48 -0.34,-0.89 -0.8,-0.98l-3.26,-0.65C16.58,14.14 16.24,14.24 16.01,14.48z"/>
++        android:pathData="M6.54 5c0.06 0.89 0.21 1.76 0.45 2.59l-1.2 1.2c-0.41-1.2-0.67-2.47-0.76-3.79h1.51m9.86 12.02c0.85 0.24 1.72 0.39 2.6 0.45 v1.49c-1.32-0.09-2.59-0.35-3.8-0.75l1.2-1.19M7.5 3H4c-0.55 0-1 0.45-1 1 0 9.39 7.61 17 17 17 0.55 0 1-0.45 1-1v-3.49c0-0.55-0.45-1-1-1-1.24 0-2.45-0.2-3.57-0.57-0.1-0.04-0.21-0.05-0.31-0.05-0.26 0-0.51 0.1 -0.71 0.29 l-2.2 2.2c-2.83-1.45-5.15-3.76-6.59-6.59l2.2-2.2c0.28-0.28 0.36 -0.67 0.25 -1.02C8.7 6.45 8.5 5.25 8.5 4c0-0.55-0.45-1-1-1z" />
+     <path
+         android:fillColor="#000000"
+         android:pathData="M12,8h10V6H12V8zM12,4h10V2H12V4zM22,10H12v2h10V10z"/>
+diff --git a/core/res/res/drawable/perm_group_phone_calls.xml b/core/res/res/drawable/perm_group_phone_calls.xml
+index 563222698b46..ff4c138013b1 100644
+--- a/core/res/res/drawable/perm_group_phone_calls.xml
++++ b/core/res/res/drawable/perm_group_phone_calls.xml
+@@ -22,8 +22,5 @@
+     android:viewportHeight="24">
+     <path
+         android:fillColor="#000000"
+-        android:pathData="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27 .67 -.36 1.02-.24 1.12
+-.37 2.33 .57 3.57 .57 .55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17
+-0-.55 .45 -1 1-1h3.5c.55 0 1 .45 1 1 0 1.25 .2 2.45 .57 3.57 .11 .35 .03 .74-.25
+-1.02l-2.2 2.2z" />
++        android:pathData="M6.54 5c0.06 0.89 0.21 1.76 0.45 2.59l-1.2 1.2c-0.41-1.2-0.67-2.47-0.76-3.79h1.51m9.86 12.02c0.85 0.24 1.72 0.39 2.6 0.45 v1.49c-1.32-0.09-2.59-0.35-3.8-0.75l1.2-1.19M7.5 3H4c-0.55 0-1 0.45-1 1 0 9.39 7.61 17 17 17 0.55 0 1-0.45 1-1v-3.49c0-0.55-0.45-1-1-1-1.24 0-2.45-0.2-3.57-0.57-0.1-0.04-0.21-0.05-0.31-0.05-0.26 0-0.51 0.1 -0.71 0.29 l-2.2 2.2c-2.83-1.45-5.15-3.76-6.59-6.59l2.2-2.2c0.28-0.28 0.36 -0.67 0.25 -1.02C8.7 6.45 8.5 5.25 8.5 4c0-0.55-0.45-1-1-1z" />
+ </vector>
+diff --git a/packages/SettingsLib/res/drawable/ic_smartphone.xml b/packages/SettingsLib/res/drawable/ic_smartphone.xml
+index 09811bb4b792..62e2343e842e 100644
+--- a/packages/SettingsLib/res/drawable/ic_smartphone.xml
++++ b/packages/SettingsLib/res/drawable/ic_smartphone.xml
+@@ -22,7 +22,5 @@
+         android:tint="?android:attr/colorControlNormal">
+     <path
+         android:fillColor="#000000"
+-        android:pathData="M17,1.01L7,1c-1.1,0 -2,0.9 -2,2v18c0,1.1 0.9,
+-        2 2,2h10c1.1,0 2,-0.9 2,-2L19,3c0,-1.1 -0.9,-1.99 -2,-1.99zM17,
+-        21L7,21v-1h10v1zM17,18L7,18L7,6h10v12zM7,4L7,3h10v1L7,4z"/>
++        android:pathData="M17,1.01L7,1C5.9,1 5,1.9 5,3v18c0,1.1 0.9,2 2,2h10c1.1,0 2,-0.9 2,-2V3C19,1.9 18.1,1.01 17,1.01zM17,21H7l0,-1h10V21zM17,18H7V6h10V18zM17,4H7V3h10V4z"/>
+ </vector>
+diff --git a/packages/SystemUI/res/drawable-hdpi/ic_camera_alt_24dp.png b/packages/SystemUI/res/drawable-hdpi/ic_camera_alt_24dp.png
+deleted file mode 100644
+index 253c73792a720f677f6a1c4709d869f40206298c..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 407
+zcmV;I0cie-P)<h;3K|Lk000e1NJLTq001Na001Ni1ONa4O9@aD00004XF*Lt006O%
+z3;baP0000WV@Og>004R>004l5008;`004mK004C`008P>0026e000+ooVrmw00002
+zVoOIv0RM-N%)bBt0Tf9@K~zY`?bSU>13?r3;16O<B^KI967epAXArDJaukg*@fs=w
+zyn#_kYoRu2Q)q%p1b_OqQd}n+cH@GGzSj-RH!yGB8~$J{>WRK&&q7va-c`UvA{XYe
+zFeRO_OeAumG-+#5T|aSiQuggA#-Vy<<UP0J&|qrlHV#GK$W+kCftHp-kJCc~Tc56S
+zR?To4=u$bTZN+s~=*AML+SAq5PyyvJWtj-AgEh||D^FIzMi%Hn0V`f(t1p%@W0W2`
+z0?pv;256^;n&2#eI-r#mIuD>zu%8}kgWZI_I!+Ib6i^K=yNsFOjZZB9W@7nkKlC7T
+zYmpqAHpekC)nFUuHEMGk{zY~7nUTBjJNl2`6mKC8f6Co^=7<0Q002ovPDHLkV1k{B
+BoWuYC
+
+diff --git a/packages/SystemUI/res/drawable-mdpi/ic_camera_alt_24dp.png b/packages/SystemUI/res/drawable-mdpi/ic_camera_alt_24dp.png
+deleted file mode 100644
+index ee1187bfe2e958d1b33f02becf6e95743ec59749..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 286
+zcmeAS@N?(olHy`uVBq!ia0vp^5+KaM0wlfaz7_*1mUKs7M+SzC{oH>NS%G|oWRD<U
+z28Jp%28M<f28Lfip@tU>45bDP46hOx7_4S6Fo+k-*%fF5lweBoc6VX;-`;;_Kae-u
+z)5S5w;&gJt0{at*Kl)iVb87ad|7c(IP(FZ#`$O7}_C-9>drm)Sz3`!9L6JaB!-Ws?
+zJvy8Zd$CEgIVx;PjqvShliARrA<*Ptr^u__Xp`BtIN@6&o2Ej(ZXK_g!#zifeESLM
+z{qfA^7eZ3pJ&ZmGTvF&=);Rr?pVH0CD(u=ik1QG{oaj*2%Cu4R`l<Zn$=@jpKB=EL
+dS)IYma7Ru$e%byXw}H-N@O1TaS?83{1OVm{W1#>5
+
+diff --git a/packages/SystemUI/res/drawable-xhdpi/ic_camera_alt_24dp.png b/packages/SystemUI/res/drawable-xhdpi/ic_camera_alt_24dp.png
+deleted file mode 100644
+index 268eba0dde5446886a0040307c419b609685ffac..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 486
+zcmV<C0U7>@P)<h;3K|Lk000e1NJLTq001xm001xu1ONa4{R=S+00004XF*Lt006O%
+z3;baP0000WV@Og>004R>004l5008;`004mK004C`008P>0026e000+ooVrmw00002
+zVoOIv0RM-N%)bBt0b@x-K~z}7V_+BsLjmM7{Ko<Fs9}66!#|uB`~%8T2*Mct;4~ft
+z|1gA7V!S)UPrSy1;7_0`B7q#k8iv;d4I~6#GpuD$#%8=M!&{0ChrzcDGME;urJC^|
+zxC+yPPgJ$w1EvN4sSF331wR;8FvK(HGKd4AE|9f?U;-w|g0&2a80wW6)=|fTe+<<)
+z@(m+H4W43zXbZ~VDwr6ofCWP+gC)>t7$~RIf{k#)f*9_?MQ<|%z<sfq5(|DXC_rUv
+zFaoX;Dx(NgMYaVi;jYIPH~vuBRpeU`2@Qt3SY>ZPgD;AF3sk`}CO9L~5G=1wz6CsZ
+zT!`=??;y57ov0wv7{rlG^JMy)L5pBU)5g*6Afu?bL;a!x1Y3~Q=m3MoA4noV>kufe
+zX<p$VSD9K291NU5lIm6F&}dbBq;<n<9aSw@gK2>}!#k=O{|;J{U}?Tn-a`F|tNA_(
+cM#0Dh09$QzD|;f|VE_OC07*qoM6N<$g2F(!WdHyG
+
+diff --git a/packages/SystemUI/res/drawable-xxhdpi/ic_camera_alt_24dp.png b/packages/SystemUI/res/drawable-xxhdpi/ic_camera_alt_24dp.png
+deleted file mode 100644
+index 9175118fad0f22761d886ec939570a7d9552806c..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 736
+zcmV<60w4W}P)<h;3K|Lk000e1NJLTq002k;002k`1ONa4|Kxkj00004XF*Lt006O%
+z3;baP0000WV@Og>004R>004l5008;`004mK004C`008P>0026e000+ooVrmw00002
+zVoOIv0RM-N%)bBt0$oW&K~!ko?b$(36G0Tf@jnHMC#7m4D|+P%pb;>UctSscp2UkF
+zX@dbtnusPfT-8exFCIJ?ym;`U-@q6niuwUKiHX68+DfTt7;oFzO_!amyxAJ&&2eAb
+zU$dDvZ)U)S3m5Ge1(d<a+v1F~Z3Nn8+y-ZiEhCOXvBj7)XON09N1>=ND9IV%OCpX!
+zvBrQDr;nAy9ED<qzJK}IER!s;-qKGe8SA`eg6=p@Kg;42eZ0ZjiL;LnRyhjAGTCU*
+zjCGDeF&zzBN(J;P8uT+2P$e3qQW_3q4Ya``6Aa^#BZtQblRRc49nd#!vcKuK9N-q;
+zZG*}j+_B;x;=VmljSEJr;zc%XfRZ#_=lLxUx)l0MhEe7zQ)ZqsWI|6bOM@PST9s)&
+z1)i@`2rZTmB|%^5)v}NCzG>E5`n9Z_L2uPEs2Jd^M&^ACkZwqUYFgdt;ayDQmDTFf
+zrVQwbmRXGb*K=C-QyI{dpV!G+Ea)?x#yi~>K_~sZvqqD7)XyK10Uh@9=8QnIe*O^|
+zP-Dw-*9de+n*ze1d+h;gyt3;?pc&~`Hst4>G6J3O^G{1p`%GvBYhJB8q^G@J7^h-E
+zSL6$0vZbS2e(6w@T3TEe<W~D?;H1Z_{WwN#4>f2C#kE8&?5vF@|6F@D`HDXjwHgx@
+z9h3~uvv*~q_$cNe^C*k9x6)NgftJ4!z1&WC(zI)b4RxN8XBdwzy6_mGz;k}N<Cr}R
+zs;0vE5e<5o3g|^ND4z=GYBZ>)-L4ke?((H^JyjQ{)XlD^T)1%I!i9_fE&c+KzW`X7
+Sk2uBv0000<MNUMnLSTXohDM<P
+
+diff --git a/packages/SystemUI/res/drawable-xxxhdpi/ic_camera_alt_24dp.png b/packages/SystemUI/res/drawable-xxxhdpi/ic_camera_alt_24dp.png
+deleted file mode 100644
+index 20e26b8291f54701b7e57a0bc6e981db4d624fd4..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 930
+zcmV;T16}-yP)<h;3K|Lk000e1NJLTq003YB003YJ1ONa4NRhv@00004XF*Lt006O%
+z3;baP0000WV@Og>004R>004l5008;`004mK004C`008P>0026e000+ooVrmw00002
+zVoOIv0RM-N%)bBt10P95K~#9!?V7t!6hR!vKZIu#O#l-KhJ;ucMdc45CMFnz78C{$
+zEh*>>NM#TrTKGV7hfx#%0UwQ?osUXwE)in|+R#{lQF$4Vkjou66uvThcka&KvNLzg
+zciR1KzMsv^&dhHHtgNi8tgQ0a079|#n-sr~v@$@NK2zeKCZ!x-AV|?|Li~0TzTyi6
+z3EFkXZ)MeYe1Tw<R-N&ina?Y}Krm0UuJ}#N<Q-oin4w8W{CcJXi7yaLQy+Z5gG8BP
+zF0hb(+Z>ZbRJ&O@cYXdEH>;(%O}W?j6}&Pk{Gay1E5dyv;|m1$y!HK*u>dI!xC7iV
+zHoibG?hf$DXn;v~fEA+wmfZn_;mrbA0P_LXnIJ+BE!6yOEu103d)Cbdm}Q8@obPUA
+zh*@(1mN-w9>-(!1<cEm>PuZ=omw09tK#Ft9`;C5|YpzWINYLqP%hctoo)I`ek`CXy
+zz7CT50S0mm)su`9BTk$cQBF{q^|?Xa08g^Kp_WLNCE*IUsL6P?gqTi%IchWfXIaeo
+z`~p20&(|py4gv)j$oQUDT*|y@Mk&dw8wCjPIb)N3!;|l-!&RwNAPW%SqQlwavB;jL
+z%i$c>0g!aeytOQO_AWYxbA!U978pR>SNF-)joyV1AV(-;LGk}p>JvXOfK!s|xblS5
+zCiy$V2RM{R2NDRbN&ds(1ISa@V`YGcl7CnD02Pw!jWWP%$6TNp;BDan)Jd*K$^Z{^
+zcOiKYj}_h^mX`xZl>v@O{_gMrt_M1ijfD>|;qZ+r0gO1@AHoMnvsdy}^VPHW3)>~{
+zK0V9n;lP&DBYFV7vCZKf^5nbVa8)a9D(#k1KJaPCvZ<f{&%Y;gQ@@90)5<D4xy<)0
+z9qtl4Oe?G8E^L)@jOgFOR)jXkf8UtGmLN^9@6uwgkGpoZxLbtf^&&XnD2gMdA~@vB
+zcFYPC)-kI+skZ=y5Ad_lFFcuj<!s6wAYwGYO)odnlg7qRvfs-}C0fYe|JTjwmqx~a
+zPT3Z@{Qd9x{YTccM_*$~{rbI?m6es1m6es1mDN_z2J9ou|0~4S>;M1&07*qoM6N<$
+Ef@B7*-T(jq
+
+diff --git a/packages/SystemUI/res/drawable/ic_camera_alt_24dp.xml b/packages/SystemUI/res/drawable/ic_camera_alt_24dp.xml
+new file mode 100644
+index 000000000000..dfd8d04472bc
+--- /dev/null
++++ b/packages/SystemUI/res/drawable/ic_camera_alt_24dp.xml
+@@ -0,0 +1,25 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++  ~ Copyright (C) 2019 The Android Open Source Project
++  ~
++  ~ Licensed under the Apache License, Version 2.0 (the "License");
++  ~ you may not use this file except in compliance with the License.
++  ~ You may obtain a copy of the License at
++  ~
++  ~      http://www.apache.org/licenses/LICENSE-2.0
++  ~
++  ~ Unless required by applicable law or agreed to in writing, software
++  ~ distributed under the License is distributed on an "AS IS" BASIS,
++  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++  ~ See the License for the specific language governing permissions and
++  ~ limitations under the License
++  -->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++        android:width="24.0dp"
++        android:height="24.0dp"
++        android:viewportWidth="24.0"
++        android:viewportHeight="24.0">
++    <path
++        android:fillColor="#FF000000"
++        android:pathData="M20,5h-3.17L15,3H9L7.17,5H4C2.9,5 2,5.9 2,7v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V7C22,5.9 21.1,5 20,5zM20,19H4V7h16V19zM12,9c-2.21,0 -4,1.79 -4,4c0,2.21 1.79,4 4,4s4,-1.79 4,-4C16,10.79 14.21,9 12,9z"/>
++</vector>
+diff --git a/packages/SystemUI/res/drawable/ic_volume_bt_sco.xml b/packages/SystemUI/res/drawable/ic_volume_bt_sco.xml
+index 9ed77fe2391d..ba15b53639c0 100644
+--- a/packages/SystemUI/res/drawable/ic_volume_bt_sco.xml
++++ b/packages/SystemUI/res/drawable/ic_volume_bt_sco.xml
+@@ -22,9 +22,6 @@
+ 
+     <path
+         android:fillColor="#FFFFFF"
+-        android:pathData="M20,15.5c-1.25,0 -2.45,-0.2 -3.57,-0.57c-0.35,-0.11 -0.74,-0.03 -1.02,0.24l-2.2,2.2c-2.83,-1.44 -5.15,-3.75 -6.59,-6.59l2.2,-2.21c0.28,-0.26 0.36,-0.65 0.25,-1C8.7,6.45 8.5,5.25 8.5,4c0,-0.55 -0.45,-1 -1,-1H4C3.45,3 3,3.45 3,4c0,9.39 7.61,17 17,17c0.55,0 1,-0.45 1,-1v-3.5C21,15.95 20.55,15.5 20,15.5z"/>
+-    <path
+-        android:fillColor="#FFFFFF"
+-        android:pathData="M17.97,6l1.88,-1.87c0.21,-0.21 0.21,-0.54 0,-0.74L17.6,1.16l-0.01,-0.01c-0.21,-0.2 -0.53,-0.2 -0.73,0.01c-0.09,0.1 -0.15,0.23 -0.15,0.36v3.23l-2.03,-2.03c-0.21,-0.21 -0.53,-0.21 -0.74,0c-0.21,0.21 -0.21,0.53 0,0.74L16.49,6l-2.55,2.55c-0.21,0.21 -0.21,0.53 0,0.74c0.21,0.21 0.53,0.21 0.74,0l2.03,-2.03v3.23c0,0.29 0.24,0.52 0.52,0.52c0.13,0 0.26,-0.05 0.35,-0.15l2.25,-2.25c0.21,-0.21 0.21,-0.54 0,-0.74L17.97,6zM17.75,2.78l0.99,0.99l-0.99,0.99V2.78zM17.75,9.23V7.27l0.99,0.99L17.75,9.23z"/>
++        android:pathData="M20 15.5C18.8 15.5 17.5 15.3 16.4 14.9H16.1C15.8 14.9 15.6 15 15.4 15.2L13.2 17.4C10.4 15.9 8 13.6 6.6 10.8L8.8 8.6C9.1 8.3 9.2 7.9 9 7.6C8.7 6.5 8.5 5.2 8.5 4C8.5 3.5 8 3 7.5 3H4C3.5 3 3 3.5 3 4C3 13.4 10.6 21 20 21C20.5 21 21 20.5 21 20V16.5C21 16 20.5 15.5 20 15.5M5 5H6.5C6.6 5.9 6.8 6.8 7 7.6L5.8 8.8C5.4 7.6 5.1 6.3 5 5M19 19C17.7 18.9 16.4 18.6 15.2 18.2L16.4 17C17.2 17.2 18.1 17.4 19 17.4V19M18 7.21L18.94 8.14L18 9.08M18 2.91L18.94 3.85L18 4.79M14.71 9.5L17 7.21V11H17.5L20.35 8.14L18.21 6L20.35 3.85L17.5 1H17V4.79L14.71 2.5L14 3.21L16.79 6L14 8.79L14.71 9.5Z" />
+ 
+ </vector>
+diff --git a/packages/SystemUI/res/drawable/ic_volume_media.xml b/packages/SystemUI/res/drawable/ic_volume_media.xml
+index bffb5a4314d8..d7953bab9f3e 100644
+--- a/packages/SystemUI/res/drawable/ic_volume_media.xml
++++ b/packages/SystemUI/res/drawable/ic_volume_media.xml
+@@ -22,6 +22,6 @@
+ 
+     <path
+         android:fillColor="#FFFFFFFF"
+-        android:pathData="M12 3l0.01 10.55c-0.59-0.34-1.27-0.55-2-0.55C7.79 13 6 14.79 6 17s1.79 4 4.01 4S14 19.21 14 17V7h4V3h-6z" />
++        android:pathData="M12,3l0.01,10.55c-0.59,-0.34 -1.27,-0.55 -2,-0.55C7.79,13 6,14.79 6,17c0,2.21 1.79,4 4.01,4S14,19.21 14,17V7h4V3H12zM10.01,19c-1.1,0 -2,-0.9 -2,-2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2C12.01,18.1 11.11,19 10.01,19z"/>
+ 
+ </vector>
+diff --git a/packages/SystemUI/res/drawable/ic_volume_media_mute.xml b/packages/SystemUI/res/drawable/ic_volume_media_mute.xml
+index 63dfe8f230dd..12837b5c29b6 100644
+--- a/packages/SystemUI/res/drawable/ic_volume_media_mute.xml
++++ b/packages/SystemUI/res/drawable/ic_volume_media_mute.xml
+@@ -22,6 +22,10 @@
+ 
+     <path
+         android:fillColor="#FFFFFFFF"
+-        android:pathData="M21.19 21.19L14 14l-2-2-9.2-9.2-1.41 1.42 8.79 8.79c-0.06 0-0.12-0.01-0.18-0.01-2.21 0-4 1.79-4 4s1.79 4 4.01 4S14 19.21 14 17v-0.17l5.78 5.78 1.41-1.42zM14 11.17V7h4V3h-6v6.17z" />
++        android:pathData="M21.19,21.19L14,14l-2,-2l-9.2,-9.2L1.39,4.22l8.79,8.79c-0.06,0 -0.12,-0.01 -0.18,-0.01C7.79,13 6,14.79 6,17c0,2.21 1.79,4 4.01,4S14,19.21 14,17v-0.17l5.78,5.78L21.19,21.19zM10.01,19c-1.1,0 -2,-0.9 -2,-2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2C12.01,18.1 11.11,19 10.01,19z"/>
++
++    <path
++        android:fillColor="#FFFFFFFF"
++        android:pathData="M14,11.17l0,-4.17l4,0l0,-4l-6,0l0,6.17z"/>
+ 
+ </vector>
+-- 
+2.43.0
+

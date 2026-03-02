@@ -1,0 +1,59 @@
+From 06692ff4102af2c73618b250bb0eb35ee159ea4b Mon Sep 17 00:00:00 2001
+From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
+Date: Wed, 11 Dec 2024 14:20:57 +0200
+Subject: [PATCH 26/74] disable safe media volume management
+
+Original change: https://github.com/GrapheneOS-Archive/platform_frameworks_base-old/pull/27
+---
+ core/res/res/values/symbols.xml                     |  2 --
+ .../com/android/server/audio/SoundDoseHelper.java   | 13 +++----------
+ 2 files changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/core/res/res/values/symbols.xml b/core/res/res/values/symbols.xml
+index 6ef8ee23dd61..a7edc0431e4f 100644
+--- a/core/res/res/values/symbols.xml
++++ b/core/res/res/values/symbols.xml
+@@ -354,9 +354,7 @@
+   <java-symbol type="bool" name="config_enableDefaultHdrConversionPassthrough" />
+   <java-symbol type="bool" name="config_allowAnimationsInLowPowerMode" />
+   <java-symbol type="bool" name="config_useDevInputEventForAudioJack" />
+-  <java-symbol type="bool" name="config_safe_media_volume_enabled" />
+   <java-symbol type="bool" name="config_safe_media_disable_on_volume_up" />
+-  <java-symbol type="bool" name="config_safe_sound_dosage_enabled" />
+   <java-symbol type="bool" name="config_camera_sound_forced" />
+   <java-symbol type="bool" name="config_dontPreferApn" />
+   <java-symbol type="bool" name="config_restartRadioAfterProvisioning" />
+diff --git a/services/core/java/com/android/server/audio/SoundDoseHelper.java b/services/core/java/com/android/server/audio/SoundDoseHelper.java
+index 67afff79dffd..e80334a020ec 100644
+--- a/services/core/java/com/android/server/audio/SoundDoseHelper.java
++++ b/services/core/java/com/android/server/audio/SoundDoseHelper.java
+@@ -1014,10 +1014,7 @@ public class SoundDoseHelper {
+                         || mEnableCsd.get();
+         boolean safeMediaVolumeForce = SystemProperties.getBoolean(SYSTEM_PROPERTY_SAFEMEDIA_FORCE,
+                 false);
+-        // we are using the MCC overlaid legacy flag used for the safe volume enablement
+-        // to determine whether the MCC enforces any safe hearing standard.
+-        boolean mccEnforcedSafeMediaVolume = mContext.getResources().getBoolean(
+-                com.android.internal.R.bool.config_safe_media_volume_enabled);
++        boolean mccEnforcedSafeMediaVolume = false;
+ 
+         boolean safeVolumeEnabled =
+                 (mccEnforcedSafeMediaVolume || safeMediaVolumeForce) && !safeMediaVolumeBypass;
+@@ -1053,12 +1050,8 @@ public class SoundDoseHelper {
+     private void updateCsdEnabled(String caller) {
+         mForceCsdProperty.set(SystemProperties.getBoolean(SYSTEM_PROPERTY_SAFEMEDIA_CSD_FORCE,
+                 false));
+-        // we are using the MCC overlaid legacy flag used for the safe volume enablement
+-        // to determine whether the MCC enforces any safe hearing standard.
+-        boolean mccEnforcedSafeMedia = mContext.getResources().getBoolean(
+-                com.android.internal.R.bool.config_safe_media_volume_enabled);
+-        boolean csdEnable = mContext.getResources().getBoolean(
+-                R.bool.config_safe_sound_dosage_enabled);
++        boolean mccEnforcedSafeMedia = false;
++        boolean csdEnable = false;
+         boolean newEnabledCsd = (mccEnforcedSafeMedia && csdEnable) || mForceCsdProperty.get();
+ 
+         synchronized (mCsdAsAFeatureLock) {
+-- 
+2.43.0
+

@@ -1,0 +1,28 @@
+From baf2e3c207c55ff47bf2d4308c640566bc34b26d Mon Sep 17 00:00:00 2001
+From: a <b@c.d>
+Date: Wed, 13 Aug 2025 17:15:59 +0000
+Subject: [PATCH 32/33] Revert "don't show "More options" button in App info
+ uninstall dialog"
+
+This reverts commit 75ece878bf731aaedc4bdb977a0368f9b9988453.
+---
+ src/com/android/settings/spa/app/AppUtil.kt | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/src/com/android/settings/spa/app/AppUtil.kt b/src/com/android/settings/spa/app/AppUtil.kt
+index 7b319ae..64da613 100644
+--- a/src/com/android/settings/spa/app/AppUtil.kt
++++ b/src/com/android/settings/spa/app/AppUtil.kt
+@@ -37,7 +37,6 @@ fun Context.startUninstallActivity(
+ 
+     val intent = Intent(Intent.ACTION_UNINSTALL_PACKAGE, packageUri).apply {
+         putExtra(Intent.EXTRA_UNINSTALL_ALL_USERS, forAllUsers)
+-        putExtra(Intent.EXTRA_UNINSTALL_SHOW_MORE_OPTIONS_BUTTON, false)
+     }
+     startActivityAsUser(intent, userHandle)
+-}
++}
+\ No newline at end of file
+-- 
+2.43.0
+

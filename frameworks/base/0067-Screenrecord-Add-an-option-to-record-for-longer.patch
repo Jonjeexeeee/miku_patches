@@ -1,0 +1,331 @@
+From f85fbb0acecec3ac81ce3d088f850c1f129b2c19 Mon Sep 17 00:00:00 2001
+From: Ido Ben-Hur <idoybh2@gmail.com>
+Date: Thu, 13 May 2021 18:48:20 +0300
+Subject: [PATCH 67/74] Screenrecord: Add an option to record for longer
+
+Unlimited time-wise. Only limit file size to 15GiB
+
+Change-Id: Ia16045dde478f65d1bee4a5167684c403f018906
+---
+ .../screenrecord/RecordingServiceTest.java    | 11 +++--
+ packages/SystemUI/res/drawable/ic_storage.xml | 26 ++++++++++
+ .../res/layout/screen_record_options.xml      | 47 +++++++++++++++++++
+ packages/SystemUI/res/values/miku_strings.xml |  2 +
+ .../screenrecord/RecordingService.java        | 19 ++++++--
+ .../screenrecord/ScreenMediaRecorder.java     | 10 +++-
+ .../ScreenRecordPermissionViewBinder.kt       |  5 ++
+ 7 files changed, 110 insertions(+), 10 deletions(-)
+ create mode 100644 packages/SystemUI/res/drawable/ic_storage.xml
+
+diff --git a/packages/SystemUI/multivalentTests/src/com/android/systemui/screenrecord/RecordingServiceTest.java b/packages/SystemUI/multivalentTests/src/com/android/systemui/screenrecord/RecordingServiceTest.java
+index 583dd4e2aa8f..dd441d5e0508 100644
+--- a/packages/SystemUI/multivalentTests/src/com/android/systemui/screenrecord/RecordingServiceTest.java
++++ b/packages/SystemUI/multivalentTests/src/com/android/systemui/screenrecord/RecordingServiceTest.java
+@@ -147,7 +147,8 @@ public class RecordingServiceTest extends SysuiTestCase {
+ 
+     @Test
+     public void testLogStartFullScreenRecording() {
+-        Intent startIntent = RecordingService.getStartIntent(mContext, 0, 0, false, null, false);
++        Intent startIntent = RecordingService.getStartIntent(mContext, 0, 0, false, null, false,
++                false);
+         mRecordingService.onStartCommand(startIntent, 0, 0);
+ 
+         verify(mUiEventLogger, times(1)).log(Events.ScreenRecordEvent.SCREEN_RECORD_START);
+@@ -157,7 +158,8 @@ public class RecordingServiceTest extends SysuiTestCase {
+     public void testLogStartPartialRecording() {
+         MediaProjectionCaptureTarget target =
+                 new MediaProjectionCaptureTarget(new LaunchCookie(), 12345);
+-        Intent startIntent = RecordingService.getStartIntent(mContext, 0, 0, false, target, false);
++        Intent startIntent = RecordingService.getStartIntent(mContext, 0, 0, false, target, false,
++                false);
+         mRecordingService.onStartCommand(startIntent, 0, 0);
+ 
+         verify(mUiEventLogger, times(1)).log(Events.ScreenRecordEvent.SCREEN_RECORD_START);
+@@ -190,7 +192,8 @@ public class RecordingServiceTest extends SysuiTestCase {
+         // When the screen recording does not start properly
+         doThrow(new RuntimeException("fail")).when(mScreenMediaRecorder).start();
+ 
+-        Intent startIntent = RecordingService.getStartIntent(mContext, 0, 0, false, null, false);
++        Intent startIntent = RecordingService.getStartIntent(mContext, 0, 0, false, null, false,
++                false);
+         mRecordingService.onStartCommand(startIntent, 0, 0);
+ 
+         assertUpdateState(false);
+@@ -314,7 +317,7 @@ public class RecordingServiceTest extends SysuiTestCase {
+     @Test
+         public void testSecondaryDisplayRecording() throws IOException {
+         Intent startIntent =
+-                RecordingService.getStartIntent(mContext, 0, 0, false, 200, null, false);
++                RecordingService.getStartIntent(mContext, 0, 0, false, 200, null, false, false);
+         assertEquals(startIntent.getIntExtra("extra_displayId", -1), 200);
+     }
+ 
+diff --git a/packages/SystemUI/res/drawable/ic_storage.xml b/packages/SystemUI/res/drawable/ic_storage.xml
+new file mode 100644
+index 000000000000..3f7df69ddf0b
+--- /dev/null
++++ b/packages/SystemUI/res/drawable/ic_storage.xml
+@@ -0,0 +1,26 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++    Copyright (C) 2014 The Android Open Source Project
++
++    Licensed under the Apache License, Version 2.0 (the "License");
++    you may not use this file except in compliance with the License.
++    You may obtain a copy of the License at
++
++         http://www.apache.org/licenses/LICENSE-2.0
++
++    Unless required by applicable law or agreed to in writing, software
++    distributed under the License is distributed on an "AS IS" BASIS,
++    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++    See the License for the specific language governing permissions and
++    limitations under the License.
++-->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="24dp"
++    android:height="24dp"
++    android:viewportWidth="24"
++    android:viewportHeight="24"
++    android:tint="?attr/colorControlNormal">
++    <path
++        android:fillColor="#FF000000"
++        android:pathData="M2,20h20v-4L2,16v4zM4,17h2v2L4,19v-2zM2,4v4h20L22,4L2,4zM6,7L4,7L4,5h2v2zM2,14h20v-4L2,10v4zM4,11h2v2L4,13v-2z"/>
++</vector>
+diff --git a/packages/SystemUI/res/layout/screen_record_options.xml b/packages/SystemUI/res/layout/screen_record_options.xml
+index 17c3d5a6f1de..87f1620a8ce2 100644
+--- a/packages/SystemUI/res/layout/screen_record_options.xml
++++ b/packages/SystemUI/res/layout/screen_record_options.xml
+@@ -132,4 +132,51 @@
+             style="@style/ScreenRecord.Switch"
+             android:importantForAccessibility="yes" />
+     </LinearLayout>
++    <LinearLayout
++        android:id="@+id/show_longer_timeout"
++        android:layout_width="match_parent"
++        android:layout_height="wrap_content"
++        android:orientation="horizontal"
++        android:gravity="center_vertical"
++        android:layout_marginTop="@dimen/screenrecord_option_padding">
++        <ImageView
++            android:layout_width="@dimen/screenrecord_option_icon_size"
++            android:layout_height="@dimen/screenrecord_option_icon_size"
++            android:src="@drawable/ic_storage"
++            android:tint="?android:attr/textColorSecondary"
++            android:layout_marginRight="@dimen/screenrecord_option_padding"
++            android:importantForAccessibility="no"/>
++        <LinearLayout
++            android:layout_width="0dp"
++            android:layout_height="match_parent"
++            android:minHeight="48dp"
++            android:layout_weight="1"
++            android:orientation="vertical">
++            <TextView
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:fontFamily="@*android:string/config_bodyFontFamily"
++                android:text="@string/screenrecord_longer_timeout_switch_label"
++                android:textAppearance="?android:attr/textAppearanceMedium"
++                android:textColor="?android:attr/textColorPrimary"
++                android:contentDescription="@string/screenrecord_longer_timeout_switch_label"/>
++            <TextView
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:importantForAccessibility="no"
++                android:fontFamily="@*android:string/config_bodyFontFamily"
++                android:text="@string/screenrecord_longer_timeout_switch_summary"
++                android:textAppearance="?android:attr/textAppearanceSmall"
++                android:textColor="?android:textColorSecondary"/>
++        </LinearLayout>
++
++        <Switch
++            android:layout_width="wrap_content"
++            android:minWidth="48dp"
++            android:layout_height="48dp"
++            android:id="@+id/screenrecord_longer_timeout_switch"
++            android:contentDescription="@string/screenrecord_longer_timeout_switch_label"
++            style="@style/ScreenRecord.Switch"
++            android:importantForAccessibility="yes" />
++    </LinearLayout>
+ </LinearLayout>
+\ No newline at end of file
+diff --git a/packages/SystemUI/res/values/miku_strings.xml b/packages/SystemUI/res/values/miku_strings.xml
+index e506fac9f76d..4b6ae92d0360 100644
+--- a/packages/SystemUI/res/values/miku_strings.xml
++++ b/packages/SystemUI/res/values/miku_strings.xml
+@@ -19,5 +19,7 @@
+     <!-- Screen record -->
+     <string name="screenrecord_lowquality_label">Lower quality</string>
+     <string name="screenrecord_lowquality_summary">For smaller file size</string>
++    <string name="screenrecord_longer_timeout_switch_label">Larger file size limit</string>
++    <string name="screenrecord_longer_timeout_switch_summary">Limit recording size to 15 GB</string>
+ 
+ </resources>
+diff --git a/packages/SystemUI/src/com/android/systemui/screenrecord/RecordingService.java b/packages/SystemUI/src/com/android/systemui/screenrecord/RecordingService.java
+index 34502384f426..60c9a7299e87 100644
+--- a/packages/SystemUI/src/com/android/systemui/screenrecord/RecordingService.java
++++ b/packages/SystemUI/src/com/android/systemui/screenrecord/RecordingService.java
+@@ -82,6 +82,7 @@ public class RecordingService extends Service implements ScreenMediaRecorderList
+     private static final String EXTRA_DISPLAY_ID = "extra_displayId";
+     private static final String EXTRA_STOP_REASON = "extra_stopReason";
+     private static final String EXTRA_LOW_QUALITY = "extra_lowQuality";
++    private static final String EXTRA_LONGER_DURATION = "extra_longerDuration";
+ 
+     protected static final String ACTION_START = "com.android.systemui.screenrecord.START";
+     protected static final String ACTION_SHOW_START_NOTIF =
+@@ -109,6 +110,7 @@ public class RecordingService extends Service implements ScreenMediaRecorderList
+     private RecordingServiceStrings mStrings;
+ 
+     private boolean mLowQuality;
++    private boolean mLongerDuration;
+ 
+     @Inject
+     public RecordingService(RecordingController controller, @LongRunning Executor executor,
+@@ -141,14 +143,15 @@ public class RecordingService extends Service implements ScreenMediaRecorderList
+     public static Intent getStartIntent(Context context, int resultCode,
+             int audioSource, boolean showTaps,
+             @Nullable MediaProjectionCaptureTarget captureTarget,
+-            boolean lowQuality) {
++            boolean lowQuality, boolean longerDuration) {
+         return new Intent(context, RecordingService.class)
+                 .setAction(ACTION_START)
+                 .putExtra(EXTRA_RESULT_CODE, resultCode)
+                 .putExtra(EXTRA_AUDIO_SOURCE, audioSource)
+                 .putExtra(EXTRA_SHOW_TAPS, showTaps)
+                 .putExtra(EXTRA_CAPTURE_TARGET, captureTarget)
+-                .putExtra(EXTRA_LOW_QUALITY, lowQuality);
++                .putExtra(EXTRA_LOW_QUALITY, lowQuality)
++                .putExtra(EXTRA_LONGER_DURATION, longerDuration);
+     }
+ 
+     /**
+@@ -171,9 +174,9 @@ public class RecordingService extends Service implements ScreenMediaRecorderList
+             boolean showTaps,
+             int displayId,
+             @Nullable MediaProjectionCaptureTarget captureTarget,
+-            boolean lowQuality) {
++            boolean lowQuality, boolean longerDuration) {
+         return getStartIntent(context, resultCode, audioSource, showTaps, captureTarget,
+-                lowQuality)
++                lowQuality, longerDuration)
+                 .putExtra(EXTRA_DISPLAY_ID, displayId);
+     }
+ 
+@@ -204,6 +207,7 @@ public class RecordingService extends Service implements ScreenMediaRecorderList
+                 Log.d(getTag(), "recording with audio source " + mAudioSource);
+                 mShowTaps = intent.getBooleanExtra(EXTRA_SHOW_TAPS, false);
+                 mLowQuality = intent.getBooleanExtra(EXTRA_LOW_QUALITY, false);
++                mLongerDuration = intent.getBooleanExtra(EXTRA_LONGER_DURATION, false);
+ 
+                 MediaProjectionCaptureTarget captureTarget =
+                         intent.getParcelableExtra(EXTRA_CAPTURE_TARGET,
+@@ -227,6 +231,7 @@ public class RecordingService extends Service implements ScreenMediaRecorderList
+                         mScreenRecordingStartTimeStore
+                 );
+                 setLowQuality(mLowQuality);
++                setLongerDuration(mLongerDuration);
+ 
+                 if (startRecording()) {
+                     updateState(true);
+@@ -600,6 +605,12 @@ public class RecordingService extends Service implements ScreenMediaRecorderList
+         }
+     }
+ 
++    private void setLongerDuration(boolean longer) {
++        if (getRecorder() != null) {
++            getRecorder().setLongerDuration(longer);
++        }
++    }
++
+     /**
+      * Get an intent to stop the recording service.
+      * @param context Context from the requesting activity
+diff --git a/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenMediaRecorder.java b/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenMediaRecorder.java
+index 09ecd42108c6..f630a2108d85 100644
+--- a/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenMediaRecorder.java
++++ b/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenMediaRecorder.java
+@@ -81,6 +81,7 @@ public class ScreenMediaRecorder extends MediaProjection.Callback {
+     private static final int AUDIO_SAMPLE_RATE = 44100;
+     private static final int MAX_DURATION_MS = 60 * 60 * 1000;
+     private static final long MAX_FILESIZE_BYTES = 5000000000L;
++    private static final long MAX_FILESIZE_BYTES_LONGER = 16106100000L; // 15 GiB
+     private static final String TAG = "ScreenMediaRecorder";
+ 
+ 
+@@ -102,6 +103,7 @@ public class ScreenMediaRecorder extends MediaProjection.Callback {
+     private String mAvcProfileLevel;
+ 
+     private boolean mLowQuality;
++    private boolean mLongerDuration;
+ 
+     private Context mContext;
+     ScreenMediaRecorderListener mListener;
+@@ -133,6 +135,10 @@ public class ScreenMediaRecorder extends MediaProjection.Callback {
+         mLowQuality = low;
+     }
+ 
++    public void setLongerDuration(boolean longer) {
++        mLongerDuration = longer;
++    }
++
+     private void prepare() throws IOException, RemoteException, RuntimeException {
+         //Setup media projection
+         IBinder b = ServiceManager.getService(MEDIA_PROJECTION_SERVICE);
+@@ -192,8 +198,8 @@ public class ScreenMediaRecorder extends MediaProjection.Callback {
+         mMediaRecorder.setVideoSize(width, height);
+         mMediaRecorder.setVideoFrameRate(refreshRate);
+         mMediaRecorder.setVideoEncodingBitRate(vidBitRate);
+-        mMediaRecorder.setMaxDuration(MAX_DURATION_MS);
+-        mMediaRecorder.setMaxFileSize(MAX_FILESIZE_BYTES);
++        mMediaRecorder.setMaxDuration(mLongerDuration ? 0 : MAX_DURATION_MS);
++        mMediaRecorder.setMaxFileSize(maxFilesize);
+ 
+         // Set up audio
+         if (mAudioSource == MIC) {
+diff --git a/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenRecordPermissionViewBinder.kt b/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenRecordPermissionViewBinder.kt
+index a35b4ac971f0..ea7358ae46d0 100644
+--- a/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenRecordPermissionViewBinder.kt
++++ b/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenRecordPermissionViewBinder.kt
+@@ -106,6 +106,7 @@ class ScreenRecordPermissionViewBinder(
+     private lateinit var tapsSwitch: Switch
+     private lateinit var audioSwitch: Switch
+     private lateinit var lowQualitySwitch: Switch
++    private lateinit var longerDurationSwitch: Switch
+     private lateinit var tapsView: View
+     private lateinit var options: Spinner
+ 
+@@ -153,6 +154,7 @@ class ScreenRecordPermissionViewBinder(
+         audioSwitch = containerView.requireViewById(R.id.screenrecord_audio_switch)
+         tapsSwitch = containerView.requireViewById(R.id.screenrecord_taps_switch)
+         lowQualitySwitch = containerView.requireViewById(R.id.screenrecord_lowquality_switch)
++        longerDurationSwitch = containerView.requireViewById(R.id.screenrecord_longer_timeout_switch)
+ 
+         tapsView = containerView.requireViewById(R.id.show_taps)
+         updateTapsViewVisibility()
+@@ -162,6 +164,7 @@ class ScreenRecordPermissionViewBinder(
+         audioSwitch.setOnTouchListener { _, event -> event.action == ACTION_MOVE }
+         tapsSwitch.setOnTouchListener { _, event -> event.action == ACTION_MOVE }
+         lowQualitySwitch.setOnTouchListener { _, event -> event.action == ACTION_MOVE }
++        longerDurationSwitch.setOnTouchListener { _, event -> event.action == ACTION_MOVE }
+ 
+         options = containerView.requireViewById(R.id.screen_recording_options)
+         val a: ArrayAdapter<*> =
+@@ -217,6 +220,7 @@ class ScreenRecordPermissionViewBinder(
+             if (audioSwitch.isChecked) options.selectedItem as ScreenRecordingAudioSource
+             else ScreenRecordingAudioSource.NONE
+         val lowQuality = lowQualitySwitch.isChecked
++        val longerDuration = longerDurationSwitch.isChecked
+         val startIntent =
+             PendingIntent.getForegroundService(
+                 userContext,
+@@ -229,6 +233,7 @@ class ScreenRecordPermissionViewBinder(
+                     displayId,
+                     captureTarget,
+                     lowQuality,
++                    longerDuration,
+                 ),
+                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+             )
+-- 
+2.43.0
+

@@ -1,0 +1,232 @@
+From 9e4e3e55eea272e118a009c8b91bb1e80caec192 Mon Sep 17 00:00:00 2001
+From: minaripenguin <minaripenguin@users.noreply.github.com>
+Date: Fri, 1 Nov 2024 13:08:48 +0800
+Subject: [PATCH 36/74] Media: Limit Max album artwork bitmap size
+
+* AOSP allows up to 320dp max width/height for media bitmaps, which can result in bitmaps growing up to 1280px on high-resolution devices.
+  According to our tests, setting album art for a song to 1000 x 1000 significantly increases bitmap memory and CPU usage,
+  resulting in performance degradation after media with high-quality artwork is played.
+  By setting the album art size to 500 x 500 manually, QS expansion becomes smoother.
+  To avoid this regression, we limit the media panel artwork size and MediaSession bitmap size to 500 x 500 instead of relying
+  on config_mediaMetadataBitmapMaxSize, as it may be either too low for low-resolution devices or too high for high-resolution
+  devices if defined in dp. Therefore, we hardcode the max bitmap size to 500px, regardless of density or resolution.
+
+* Fixes the well-known QS panel lag/jank issue on AOSP-based ROMs.
+
+test:
+
+1. Set song album art resolution to 1000 x 1000 using poweramp.
+2. Play the song and expand QS.
+
+Result:
+Before this patch:
+Qs fling animation is smooth after boot but after a media playback,
+QS fling animation becomes janky, unless the media art work is low-resolution.
+QS fling animation remains janky even after pausing/stopping media playback and hiding QS media panel.
+
+After this patch:
+No jank or lag observed while playing/pausing media.
+QS media panel and lock screen media artwork quality is not pixelated/low/poor.
+
+This change is based on RemoteController's legacy behaviour in limiting bitmap size:
+https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/media/java/android/media/RemoteController.java;l=60?q=MAX_BITMAP_DIMENSION
+
+Change-Id: I5ba970905da20d94e382a0ef2b048626e753d286
+Signed-off-by: minaripenguin <minaripenguin@users.noreply.github.com>
+---
+ core/res/res/values/config.xml                |  2 +
+ core/res/res/values/symbols.xml               |  1 +
+ media/java/android/media/MediaMetadata.java   | 42 +++++++++++++++----
+ .../java/android/media/RemoteController.java  |  9 +---
+ .../android/media/session/MediaSession.java   |  4 +-
+ .../pipeline/LegacyMediaDataManagerImpl.kt    | 10 ++---
+ .../domain/pipeline/MediaDataLoader.kt        | 10 ++---
+ .../domain/pipeline/MediaDataProcessor.kt     | 10 ++---
+ 8 files changed, 54 insertions(+), 34 deletions(-)
+
+diff --git a/core/res/res/values/config.xml b/core/res/res/values/config.xml
+index 0508ec4fe95a..679900cd08d8 100644
+--- a/core/res/res/values/config.xml
++++ b/core/res/res/values/config.xml
+@@ -128,6 +128,8 @@
+          key usage.  This adds noticeable additional overhead to volume key processing, so
+          is disableable for products for which it is irrelevant. -->
+     <bool name="config_useVolumeKeySounds">true</bool>
++    
++    <integer name="config_maxBitmapSizePx">480</integer>
+ 
+     <!-- The attenuation in dB applied to the sound effects played
+          through AudioManager.playSoundEffect() when no volume is specified. -->
+diff --git a/core/res/res/values/symbols.xml b/core/res/res/values/symbols.xml
+index a7edc0431e4f..92284ae5e02a 100644
+--- a/core/res/res/values/symbols.xml
++++ b/core/res/res/values/symbols.xml
+@@ -22,6 +22,7 @@
+        Can be referenced in java code as: com.android.internal.R.<type>.<name>
+        and in layout xml as: "@*android:<type>/<name>"
+   -->
++  <java-symbol type="integer" name="config_maxBitmapSizePx" />
+   <java-symbol type="id" name="account_name" />
+   <java-symbol type="id" name="account_row_icon" />
+   <java-symbol type="id" name="account_row_text" />
+diff --git a/media/java/android/media/MediaMetadata.java b/media/java/android/media/MediaMetadata.java
+index 7b3a56801a35..d2c49b048393 100644
+--- a/media/java/android/media/MediaMetadata.java
++++ b/media/java/android/media/MediaMetadata.java
+@@ -976,13 +976,41 @@ public final class MediaMetadata implements Parcelable {
+         }
+ 
+         private Bitmap scaleBitmap(Bitmap bmp, int maxDimension) {
+-            float maxDimensionF = maxDimension;
+-            float widthScale = maxDimensionF / bmp.getWidth();
+-            float heightScale = maxDimensionF / bmp.getHeight();
+-            float scale = Math.min(widthScale, heightScale);
+-            int height = (int) (bmp.getHeight() * scale);
+-            int width = (int) (bmp.getWidth() * scale);
+-            return Bitmap.createScaledBitmap(bmp, width, height, true);
++            if (bmp == null) {
++                return null;
++            }
++            int srcWidth = bmp.getWidth();
++            int srcHeight = bmp.getHeight();
++            if (srcWidth <= maxDimension && srcHeight <= maxDimension) {
++                return bmp;
++            }
++            int sampleSize = calculateSampleSize(srcWidth, srcHeight, maxDimension, maxDimension);
++            int scaledWidth = srcWidth / sampleSize;
++            int scaledHeight = srcHeight / sampleSize;
++            if (scaledWidth > maxDimension) {
++                scaledWidth = maxDimension;
++            }
++            if (scaledHeight > maxDimension) {
++                scaledHeight = maxDimension;
++            }
++            Bitmap scaledBitmap = Bitmap.createScaledBitmap(bmp, scaledWidth, scaledHeight, true);
++            java.io.ByteArrayOutputStream outputStream = new java.io.ByteArrayOutputStream();
++            scaledBitmap.compress(Bitmap.CompressFormat.WEBP_LOSSY, 90, outputStream);
++            byte[] compressedData = outputStream.toByteArray();
++            Bitmap compressedBitmap = BitmapFactory.decodeByteArray(compressedData, 0, compressedData.length);
++            scaledBitmap.recycle();
++            bmp.recycle();
++            return compressedBitmap;
++        }
++
++        private static int calculateSampleSize(int srcWidth, int srcHeight, int dstWidth, int dstHeight) {
++            int sampleSize = 1;
++            if (srcWidth > dstWidth || srcHeight > dstHeight) {
++                int widthSample = (int) Math.ceil((float) srcWidth / dstWidth);
++                int heightSample = (int) Math.ceil((float) srcHeight / dstHeight);
++                sampleSize = Math.max(widthSample, heightSample);
++            }
++            return sampleSize;
+         }
+     }
+ }
+diff --git a/media/java/android/media/RemoteController.java b/media/java/android/media/RemoteController.java
+index aaaf25f008c7..3c64451bc5d2 100644
+--- a/media/java/android/media/RemoteController.java
++++ b/media/java/android/media/RemoteController.java
+@@ -57,7 +57,6 @@ import java.util.List;
+  */
+ @Deprecated public final class RemoteController
+ {
+-    private final static int MAX_BITMAP_DIMENSION = 512;
+     private final static String TAG = "RemoteController";
+     private final static boolean DEBUG = false;
+     private final static Object mInfoLock = new Object();
+@@ -127,12 +126,8 @@ import java.util.List;
+                 .getSystemService(Context.MEDIA_SESSION_SERVICE);
+         mSessionListener = new TopTransportSessionListener();
+ 
+-        if (ActivityManager.isLowRamDeviceStatic()) {
+-            mMaxBitmapDimension = MAX_BITMAP_DIMENSION;
+-        } else {
+-            final DisplayMetrics dm = context.getResources().getDisplayMetrics();
+-            mMaxBitmapDimension = Math.max(dm.widthPixels, dm.heightPixels);
+-        }
++        mMaxBitmapDimension = context.getResources().getInteger(
++                com.android.internal.R.integer.config_maxBitmapSizePx);
+     }
+ 
+ 
+diff --git a/media/java/android/media/session/MediaSession.java b/media/java/android/media/session/MediaSession.java
+index 8a877b843e9d..662fc66e1b32 100644
+--- a/media/java/android/media/session/MediaSession.java
++++ b/media/java/android/media/session/MediaSession.java
+@@ -197,8 +197,8 @@ public final class MediaSession {
+         }
+ 
+         mContext = context;
+-        mMaxBitmapSize = context.getResources().getDimensionPixelSize(
+-                com.android.internal.R.dimen.config_mediaMetadataBitmapMaxSize);
++        mMaxBitmapSize = context.getResources().getInteger(
++                        com.android.internal.R.integer.config_maxBitmapSizePx);
+         mCbStub = new CallbackStub(this);
+         MediaSessionManager manager = (MediaSessionManager) context
+                 .getSystemService(Context.MEDIA_SESSION_SERVICE);
+diff --git a/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/LegacyMediaDataManagerImpl.kt b/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/LegacyMediaDataManagerImpl.kt
+index d6921fb42a34..7a2ad829e29b 100644
+--- a/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/LegacyMediaDataManagerImpl.kt
++++ b/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/LegacyMediaDataManagerImpl.kt
+@@ -181,12 +181,10 @@ class LegacyMediaDataManagerImpl(
+             LinkedHashMap()
+         }
+ 
+-    private val artworkWidth =
+-        context.resources.getDimensionPixelSize(
+-            com.android.internal.R.dimen.config_mediaMetadataBitmapMaxSize
+-        )
+-    private val artworkHeight =
+-        context.resources.getDimensionPixelSize(R.dimen.qs_media_session_height_expanded)
++    private val artworkWidth = context.getResources().getInteger(
++                        com.android.internal.R.integer.config_maxBitmapSizePx)
++    private val artworkHeight = context.getResources().getInteger(
++                        com.android.internal.R.integer.config_maxBitmapSizePx)
+ 
+     @SuppressLint("WrongConstant") // sysui allowed to call STATUS_BAR_SERVICE
+     private val statusBarManager =
+diff --git a/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/MediaDataLoader.kt b/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/MediaDataLoader.kt
+index 1a4687b59dbd..9f36ec9c66fc 100644
+--- a/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/MediaDataLoader.kt
++++ b/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/MediaDataLoader.kt
+@@ -89,12 +89,10 @@ constructor(
+ ) {
+     private val mediaProcessingJobs = ConcurrentHashMap<String, Job>()
+ 
+-    private val artworkWidth: Int =
+-        context.resources.getDimensionPixelSize(
+-            com.android.internal.R.dimen.config_mediaMetadataBitmapMaxSize
+-        )
+-    private val artworkHeight: Int =
+-        context.resources.getDimensionPixelSize(R.dimen.qs_media_session_height_expanded)
++    private val artworkWidth = context.getResources().getInteger(
++                        com.android.internal.R.integer.config_maxBitmapSizePx)
++    private val artworkHeight = context.getResources().getInteger(
++                        com.android.internal.R.integer.config_maxBitmapSizePx)
+ 
+     private val themeText =
+         com.android.settingslib.Utils.getColorAttr(
+diff --git a/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/MediaDataProcessor.kt b/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/MediaDataProcessor.kt
+index 1c47fb4ed56d..0d7afd99dbaa 100644
+--- a/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/MediaDataProcessor.kt
++++ b/packages/SystemUI/src/com/android/systemui/media/controls/domain/pipeline/MediaDataProcessor.kt
+@@ -154,12 +154,10 @@ class MediaDataProcessor(
+     // listeners are listeners that depend on MediaDataProcessor.
+     private val internalListeners: MutableSet<Listener> = mutableSetOf()
+ 
+-    private val artworkWidth =
+-        context.resources.getDimensionPixelSize(
+-            com.android.internal.R.dimen.config_mediaMetadataBitmapMaxSize
+-        )
+-    private val artworkHeight =
+-        context.resources.getDimensionPixelSize(R.dimen.qs_media_session_height_expanded)
++    private val artworkWidth = context.getResources().getInteger(
++                        com.android.internal.R.integer.config_maxBitmapSizePx)
++    private val artworkHeight = context.getResources().getInteger(
++                        com.android.internal.R.integer.config_maxBitmapSizePx)
+ 
+     @SuppressLint("WrongConstant") // sysui allowed to call STATUS_BAR_SERVICE
+     private val statusBarManager =
+-- 
+2.43.0
+

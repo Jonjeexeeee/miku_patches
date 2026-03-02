@@ -1,0 +1,222 @@
+From 0e3c5fbeb13407632eea38258b3aa3381b46112a Mon Sep 17 00:00:00 2001
+From: Ido Ben-Hur <idoybh2@gmail.com>
+Date: Tue, 4 Jun 2024 16:46:52 +0300
+Subject: [PATCH 1/2] ThemePicker: Use the new material switch to match with
+ settings
+
+Change-Id: I699d693bc2f16b541cd640b2027dca2c4d95103a
+---
+ res/layout/dark_mode_section_view.xml                |  7 +++++--
+ res/layout/notification_section.xml                  | 12 +++++++-----
+ res/layout/themed_icon_section_view.xml              |  7 +++++--
+ .../model/mode/DarkModeSectionController.java        |  4 ++--
+ .../picker/mode/DarkModeSectionView.java             |  4 ++--
+ .../ui/binder/NotificationSectionBinder.kt           |  4 ++--
+ .../picker/themedicon/ThemedIconSectionView.java     |  6 +++---
+ 7 files changed, 26 insertions(+), 18 deletions(-)
+
+diff --git a/res/layout/dark_mode_section_view.xml b/res/layout/dark_mode_section_view.xml
+index 27550e2..7eae574 100644
+--- a/res/layout/dark_mode_section_view.xml
++++ b/res/layout/dark_mode_section_view.xml
+@@ -33,14 +33,17 @@
+         android:text="@string/mode_title"
+         style="@style/SectionTitleTextStyle" />
+ 
+-    <Switch
++    <com.google.android.material.materialswitch.MaterialSwitch
+         android:id="@+id/dark_mode_toggle"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:background="@null"
+         android:clickable="false"
+         android:focusable="false"
++        android:theme="@style/Theme.Material3.DynamicColors.DayNight"
+         android:minHeight="0dp"
+-        style="@style/Switch.SettingsLib" />
++        android:text=""
++        android:textOn=""
++        android:textOff="" />
+ 
+ </com.android.customization.picker.mode.DarkModeSectionView>
+diff --git a/res/layout/notification_section.xml b/res/layout/notification_section.xml
+index 22c676e..1e2e1cf 100644
+--- a/res/layout/notification_section.xml
++++ b/res/layout/notification_section.xml
+@@ -17,7 +17,6 @@
+   -->
+ <com.android.customization.picker.notifications.ui.view.NotificationSectionView
+     xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:tools="http://schemas.android.com/tools"
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+     android:background="?selectableItemBackground"
+@@ -36,14 +35,17 @@
+         android:paddingEnd="@dimen/notification_section_title_padding"
+         style="@style/SectionTitleTextStyle"/>
+ 
+-    <Switch
++    <com.google.android.material.materialswitch.MaterialSwitch
+         android:id="@+id/switcher"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
++        android:layout_gravity="center"
++        android:background="@null"
+         android:focusable="false"
+         android:clickable="false"
+-        android:layout_gravity="center"
+-        style="@style/Switch.SettingsLib"
+-        tools:ignore="UseSwitchCompatOrMaterialXml" />
++        android:theme="@style/Theme.Material3.DynamicColors.DayNight"
++        android:text=""
++        android:textOn=""
++        android:textOff="" />
+ 
+ </com.android.customization.picker.notifications.ui.view.NotificationSectionView>
+diff --git a/res/layout/themed_icon_section_view.xml b/res/layout/themed_icon_section_view.xml
+index b6e745b..7154233 100644
+--- a/res/layout/themed_icon_section_view.xml
++++ b/res/layout/themed_icon_section_view.xml
+@@ -39,15 +39,18 @@
+             android:text="@string/themed_icon_title"
+             style="@style/SectionTitleTextStyle" />
+ 
+-        <Switch
++        <com.google.android.material.materialswitch.MaterialSwitch
+             android:id="@+id/themed_icon_toggle"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:background="@null"
+             android:clickable="false"
+             android:focusable="false"
++            android:theme="@style/Theme.Material3.DynamicColors.DayNight"
+             android:minHeight="0dp"
+-            style="@style/Switch.SettingsLib"/>
++            android:text=""
++            android:textOn=""
++            android:textOff="" />
+ 
+     </LinearLayout>
+ </com.android.customization.picker.themedicon.ThemedIconSectionView>
+diff --git a/src/com/android/customization/model/mode/DarkModeSectionController.java b/src/com/android/customization/model/mode/DarkModeSectionController.java
+index 7d8ffe2..292a23c 100644
+--- a/src/com/android/customization/model/mode/DarkModeSectionController.java
++++ b/src/com/android/customization/model/mode/DarkModeSectionController.java
+@@ -29,7 +29,6 @@ import android.os.Looper;
+ import android.os.PowerManager;
+ import android.text.TextUtils;
+ import android.view.LayoutInflater;
+-import android.widget.Switch;
+ import android.widget.Toast;
+ 
+ import androidx.annotation.MainThread;
+@@ -43,6 +42,7 @@ import com.android.customization.picker.mode.DarkModeSectionView;
+ import com.android.themepicker.R;
+ import com.android.wallpaper.model.CustomizationSectionController;
+ import com.android.wallpaper.system.UiModeManagerWrapper;
++import com.google.android.material.materialswitch.MaterialSwitch;
+ 
+ import java.util.concurrent.ExecutorService;
+ import java.util.concurrent.Executors;
+@@ -130,7 +130,7 @@ public class DarkModeSectionController implements
+         if (context == null) {
+             return;
+         }
+-        Switch switchView = mDarkModeSectionView.findViewById(R.id.dark_mode_toggle);
++        MaterialSwitch switchView = mDarkModeSectionView.findViewById(R.id.dark_mode_toggle);
+         if (!switchView.isEnabled()) {
+             Toast disableToast = Toast.makeText(mContext,
+                     mContext.getString(R.string.mode_disabled_msg), Toast.LENGTH_SHORT);
+diff --git a/src/com/android/customization/picker/mode/DarkModeSectionView.java b/src/com/android/customization/picker/mode/DarkModeSectionView.java
+index 803fb0e..2e7dbca 100644
+--- a/src/com/android/customization/picker/mode/DarkModeSectionView.java
++++ b/src/com/android/customization/picker/mode/DarkModeSectionView.java
+@@ -18,12 +18,12 @@ package com.android.customization.picker.mode;
+ import android.content.Context;
+ import android.content.res.Configuration;
+ import android.util.AttributeSet;
+-import android.widget.Switch;
+ 
+ import androidx.annotation.Nullable;
+ 
+ import com.android.themepicker.R;
+ import com.android.wallpaper.picker.SectionView;
++import com.google.android.material.materialswitch.MaterialSwitch;
+ 
+ /** The view of section in the customization picker fragment. */
+ public final class DarkModeSectionView extends SectionView {
+@@ -40,7 +40,7 @@ public final class DarkModeSectionView extends SectionView {
+     @Override
+     protected void onFinishInflate() {
+         super.onFinishInflate();
+-        Switch switchView = findViewById(R.id.dark_mode_toggle);
++        MaterialSwitch switchView = findViewById(R.id.dark_mode_toggle);
+         switchView.setChecked(mIsDarkModeActivated);
+         switchView.setOnCheckedChangeListener((buttonView, isChecked) ->
+                 switchView.setChecked(mIsDarkModeActivated)
+diff --git a/src/com/android/customization/picker/notifications/ui/binder/NotificationSectionBinder.kt b/src/com/android/customization/picker/notifications/ui/binder/NotificationSectionBinder.kt
+index baf7bbf..fe1ec33 100644
+--- a/src/com/android/customization/picker/notifications/ui/binder/NotificationSectionBinder.kt
++++ b/src/com/android/customization/picker/notifications/ui/binder/NotificationSectionBinder.kt
+@@ -19,13 +19,13 @@ package com.android.customization.picker.notifications.ui.binder
+ 
+ import android.annotation.SuppressLint
+ import android.view.View
+-import android.widget.Switch
+ import androidx.lifecycle.Lifecycle
+ import androidx.lifecycle.LifecycleOwner
+ import androidx.lifecycle.lifecycleScope
+ import androidx.lifecycle.repeatOnLifecycle
+ import com.android.customization.picker.notifications.ui.viewmodel.NotificationSectionViewModel
+ import com.android.themepicker.R
++import com.google.android.material.materialswitch.MaterialSwitch
+ import kotlinx.coroutines.launch
+ 
+ /**
+@@ -38,7 +38,7 @@ object NotificationSectionBinder {
+         viewModel: NotificationSectionViewModel,
+         lifecycleOwner: LifecycleOwner,
+     ) {
+-        val switch: Switch = view.requireViewById(R.id.switcher)
++        val switch: MaterialSwitch = view.requireViewById(R.id.switcher)
+ 
+         view.setOnClickListener { viewModel.onClicked() }
+ 
+diff --git a/src/com/android/customization/picker/themedicon/ThemedIconSectionView.java b/src/com/android/customization/picker/themedicon/ThemedIconSectionView.java
+index 2bbe74e..5b379a9 100644
+--- a/src/com/android/customization/picker/themedicon/ThemedIconSectionView.java
++++ b/src/com/android/customization/picker/themedicon/ThemedIconSectionView.java
+@@ -17,19 +17,19 @@ package com.android.customization.picker.themedicon;
+ 
+ import android.content.Context;
+ import android.util.AttributeSet;
+-import android.widget.Switch;
+ 
+ import androidx.annotation.Nullable;
+ 
+ import com.android.themepicker.R;
+ import com.android.wallpaper.picker.SectionView;
++import com.google.android.material.materialswitch.MaterialSwitch;
+ 
+ /**
+  * The {@link SectionView} for themed icon section view
+  */
+ public class ThemedIconSectionView extends SectionView {
+ 
+-    private Switch mSwitchView;
++    private MaterialSwitch mSwitchView;
+ 
+     public ThemedIconSectionView(Context context, @Nullable AttributeSet attrs) {
+         super(context, attrs);
+@@ -49,7 +49,7 @@ public class ThemedIconSectionView extends SectionView {
+     }
+ 
+     /** Gets the switch view. */
+-    public Switch getSwitch() {
++    public MaterialSwitch getSwitch() {
+         return mSwitchView;
+     }
+ }
+-- 
+2.43.0
+

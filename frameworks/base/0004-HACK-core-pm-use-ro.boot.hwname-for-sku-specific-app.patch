@@ -1,0 +1,30 @@
+From 554bf6c085f26a2696f6797c4406b9b6c3175a72 Mon Sep 17 00:00:00 2001
+From: a <b@c.d>
+Date: Wed, 13 Aug 2025 06:31:47 +0000
+Subject: [PATCH 04/74] [HACK] core: pm: use ro.boot.hwname for sku specific
+ app disabling
+
+ro.boot.hardware.sku does not work on blossom
+
+Change-Id: I2b2af60a1d340bc58e2918cad56d861fe72f79c8
+Signed-off-by: a <b@c.d>
+---
+ .../core/java/com/android/server/pm/PackageManagerService.java  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/services/core/java/com/android/server/pm/PackageManagerService.java b/services/core/java/com/android/server/pm/PackageManagerService.java
+index 7a97e474aa61..7304b5bb9e23 100644
+--- a/services/core/java/com/android/server/pm/PackageManagerService.java
++++ b/services/core/java/com/android/server/pm/PackageManagerService.java
+@@ -4404,7 +4404,7 @@ public class PackageManagerService implements PackageSender, TestUtilityService
+         if (ArrayUtils.isEmpty(apkList)) {
+            return;
+         }
+-        String sku = SystemProperties.get("ro.boot.hardware.sku");
++        String sku = SystemProperties.get("ro.boot.hwname");
+         if (!TextUtils.isEmpty(sku) && ArrayUtils.contains(skuArray, sku)) {
+             return;
+         }
+-- 
+2.43.0
+

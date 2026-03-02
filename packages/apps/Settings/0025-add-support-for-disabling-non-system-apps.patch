@@ -1,0 +1,56 @@
+From 9ab29eb77eff6d42902d2d718fb0ec3c6a64dc98 Mon Sep 17 00:00:00 2001
+From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
+Date: Sat, 2 Mar 2024 11:24:34 +0200
+Subject: [PATCH 25/33] add support for disabling non-system apps
+
+---
+ .../settings/spa/app/appinfo/AppDisableButton.kt     | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/src/com/android/settings/spa/app/appinfo/AppDisableButton.kt b/src/com/android/settings/spa/app/appinfo/AppDisableButton.kt
+index 555e9f1..07d583c 100644
+--- a/src/com/android/settings/spa/app/appinfo/AppDisableButton.kt
++++ b/src/com/android/settings/spa/app/appinfo/AppDisableButton.kt
+@@ -31,6 +31,7 @@ import com.android.settingslib.spa.widget.dialog.AlertDialogButton
+ import com.android.settingslib.spa.widget.dialog.rememberAlertDialogPresenter
+ import com.android.settingslib.spaprivileged.framework.common.devicePolicyManager
+ import com.android.settingslib.spaprivileged.framework.common.userManager
++import com.android.settingslib.spaprivileged.model.app.installed
+ import com.android.settingslib.spaprivileged.model.app.isDisabledUntilUsed
+ import com.android.settingslib.Utils as SettingsLibUtils
+ 
+@@ -47,7 +48,7 @@ class AppDisableButton(
+ 
+     @Composable
+     fun getActionButton(app: ApplicationInfo): ActionButton? {
+-        if (!app.isSystemApp) return null
++        if (!app.installed) return null
+ 
+         return when {
+             app.enabled && !app.isDisabledUntilUsed -> {
+@@ -62,6 +63,8 @@ class AppDisableButton(
+      * Gets whether a package can be disabled.
+      */
+     private fun ApplicationInfo.canBeDisabled(): Boolean = when {
++        !isSystemApp -> appButtonRepository.isAllowUninstallOrArchive(context, this)
++
+         // Try to prevent the user from bricking their phone by not allowing disabling of apps
+         // signed with the system certificate.
+         isSignedWithPlatformKey -> false
+@@ -98,7 +101,12 @@ class AppDisableButton(
+             // Currently we apply the same device policy for both the uninstallation and disable
+             // button.
+             if (!appButtonRepository.isUninstallBlockedByAdmin(app)) {
+-                dialogPresenter.open()
++                if (app.isSystemApp) {
++                    dialogPresenter.open()
++                } else {
++                    packageInfoPresenter.disable()
++                }
++
+             }
+         }
+     }
+-- 
+2.43.0
+

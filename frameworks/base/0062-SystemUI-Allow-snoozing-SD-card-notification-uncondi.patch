@@ -1,0 +1,45 @@
+From 508a9760181e2786a8dbc47ce10e68011545b7be Mon Sep 17 00:00:00 2001
+From: LuK1337 <priv.luk@gmail.com>
+Date: Thu, 22 Aug 2019 12:22:55 +0200
+Subject: [PATCH 62/74] SystemUI: Allow snoozing SD card notification
+ unconditionally
+
+FBE devices usually don't support adoptable therefore resulting
+in SD notification popping up every boot which may be quite annoying.
+
+This (kinda) reverts commit b138cb2c0df9e35d2f7683d529a67f8d8b64133c.
+
+Change-Id: I4c76d05c6950b4f605450a034c1d76773f003e77
+---
+ .../src/com/android/systemui/usb/StorageNotification.java | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/usb/StorageNotification.java b/packages/SystemUI/src/com/android/systemui/usb/StorageNotification.java
+index 095718bddf97..b0913370cae5 100644
+--- a/packages/SystemUI/src/com/android/systemui/usb/StorageNotification.java
++++ b/packages/SystemUI/src/com/android/systemui/usb/StorageNotification.java
+@@ -394,9 +394,8 @@ public class StorageNotification implements CoreStartable {
+         final VolumeRecord rec = mStorageManager.findRecordByUuid(vol.getFsUuid());
+         final DiskInfo disk = vol.getDisk();
+ 
+-        // Don't annoy when user dismissed in past.  (But make sure the disk is adoptable; we
+-        // used to allow snoozing non-adoptable disks too.)
+-        if (rec == null || (rec.isSnoozed() && disk.isAdoptable())) {
++        // Don't annoy when user dismissed in past.
++        if (rec == null || (rec.isSnoozed() && (disk.isAdoptable() || disk.isSd()))) {
+             return null;
+         }
+         if (disk.isAdoptable() && !rec.isInited() && rec.getType() != VolumeInfo.TYPE_PUBLIC
+@@ -439,8 +438,7 @@ public class StorageNotification implements CoreStartable {
+                             buildUnmountPendingIntent(vol)))
+                     .setContentIntent(browseIntent)
+                     .setCategory(Notification.CATEGORY_SYSTEM);
+-            // Non-adoptable disks can't be snoozed.
+-            if (disk.isAdoptable()) {
++            if (disk.isAdoptable() || disk.isSd()) {
+                 builder.setDeleteIntent(buildSnoozeIntent(vol.getFsUuid()));
+             }
+ 
+-- 
+2.43.0
+

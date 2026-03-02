@@ -1,0 +1,60 @@
+From 4a1961a39a1cc4173d8f5b48233ef4c8b650e5cb Mon Sep 17 00:00:00 2001
+From: rmp22 <195054967+rmp22@users.noreply.github.com>
+Date: Mon, 30 Jun 2025 22:13:55 +0800
+Subject: [PATCH 35/74] [Bugfix] disable media control guts marquee effect
+
+spammy and does not work
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: marquee while longPressText.getHandler() is null
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: java.lang.Exception
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.systemui.media.controls.ui.view.MediaViewHolder.marquee(go/retraceme 5300fa40cfba75fa780701d6b39b7641dc7d3f268b7db43358f2abd84083af16:13)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.systemui.media.controls.ui.controller.MediaControlPanel.closeGuts(go/retraceme 5300fa40cfba75fa780701d6b39b7641dc7d3f268b7db43358f2abd84083af16:6)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.systemui.media.controls.ui.controller.MediaCarouselController.closeGuts(go/retraceme 5300fa40cfba75fa780701d6b39b7641dc7d3f268b7db43358f2abd84083af16:30)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.systemui.media.controls.ui.controller.MediaHierarchyManager$2.onDozingChanged(go/retraceme 5300fa40cfba75fa780701d6b39b7641dc7d3f268b7db43358f2abd84083af16:42)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.systemui.statusbar.phone.DozeServiceHost.updateDozing(go/retraceme 5300fa40cfba75fa780701d6b39b7641dc7d3f268b7db43358f2abd84083af16:118)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.systemui.doze.DozeUi.transitionTo(go/retraceme 5300fa40cfba75fa780701d6b39b7641dc7d3f268b7db43358f2abd84083af16:201)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.systemui.doze.DozeMachine.transitionTo(go/retraceme 5300fa40cfba75fa780701d6b39b7641dc7d3f268b7db43358f2abd84083af16:458)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.systemui.doze.DozeMachine.requestState(go/retraceme 5300fa40cfba75fa780701d6b39b7641dc7d3f268b7db43358f2abd84083af16:10)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.systemui.doze.DozeMachine.requestState(go/retraceme 5300fa40cfba75fa780701d6b39b7641dc7d3f268b7db43358f2abd84083af16:2)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.systemui.doze.DozeService.onDreamingStarted(go/retraceme 5300fa40cfba75fa780701d6b39b7641dc7d3f268b7db43358f2abd84083af16:8)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.service.dreams.DreamService.lambda$attach$7(DreamService.java:1718)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.service.dreams.DreamService.$r8$lambda$4qGFWUbzzz6pe2dPUrAB59USTzo(Unknown Source:0)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.service.dreams.DreamService$$ExternalSyntheticLambda9.run(D8$$SyntheticClass:0)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.service.dreams.DreamService.attach(DreamService.java:1758)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.service.dreams.DreamService.-$$Nest$mattach(Unknown Source:0)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.service.dreams.DreamService$DreamServiceWrapper.lambda$attach$1(DreamService.java:1977)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.service.dreams.DreamService$DreamServiceWrapper$$ExternalSyntheticLambda0.accept(D8$$SyntheticClass:0)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.service.dreams.DreamService$DreamServiceWrapper.lambda$post$0(DreamService.java:1969)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.service.dreams.DreamService$DreamServiceWrapper$$ExternalSyntheticLambda3.run(D8$$SyntheticClass:0)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.os.PowerManager$WakeLock.lambda$wrap$1(PowerManager.java:4374)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.os.PowerManager$WakeLock.$r8$lambda$QWdBfVqCdIPYrotXUyakZ1mm-zk(Unknown Source:0)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.os.PowerManager$WakeLock$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.os.Handler.handleCallback(Handler.java:995)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.os.Looper.loopOnce(Looper.java:248)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.os.Looper.loop(Looper.java:338)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at java.lang.reflect.Method.invoke(Native Method)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+06-30 21:56:55.144  2040  2040 D MediaViewHolder: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+
+Change-Id: I540c7a8e42240b42152a8503ba0a8d2875bf9988
+---
+ .../android/systemui/media/controls/ui/view/MediaViewHolder.kt  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/media/controls/ui/view/MediaViewHolder.kt b/packages/SystemUI/src/com/android/systemui/media/controls/ui/view/MediaViewHolder.kt
+index 848d8221e4db..6cd1b1209d26 100644
+--- a/packages/SystemUI/src/com/android/systemui/media/controls/ui/view/MediaViewHolder.kt
++++ b/packages/SystemUI/src/com/android/systemui/media/controls/ui/view/MediaViewHolder.kt
+@@ -101,7 +101,7 @@ class MediaViewHolder constructor(itemView: View) {
+     }
+ 
+     fun marquee(start: Boolean, delay: Long) {
+-        gutsViewHolder.marquee(start, delay, TAG)
++        //gutsViewHolder.marquee(start, delay, TAG)
+     }
+ 
+     companion object {
+-- 
+2.43.0
+

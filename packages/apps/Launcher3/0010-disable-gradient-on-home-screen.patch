@@ -1,0 +1,26 @@
+From efd8b063a1351d1eef924cdec55a1fbbbb0411dd Mon Sep 17 00:00:00 2001
+From: Pratyush <codelab@pratyush.dev>
+Date: Wed, 17 Jan 2024 16:38:50 +0530
+Subject: [PATCH 10/12] disable gradient on home screen
+
+---
+ src/com/android/launcher3/graphics/SysUiScrim.java | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/src/com/android/launcher3/graphics/SysUiScrim.java b/src/com/android/launcher3/graphics/SysUiScrim.java
+index 6f1d98f..b06047c 100644
+--- a/src/com/android/launcher3/graphics/SysUiScrim.java
++++ b/src/com/android/launcher3/graphics/SysUiScrim.java
+@@ -136,9 +136,6 @@ public class SysUiScrim implements View.OnAttachStateChangeListener {
+                 mAnimateScrimOnNextDraw = false;
+             }
+ 
+-            if (mDrawTopScrim) {
+-                canvas.drawBitmap(mTopMaskBitmap, null, mTopMaskRect, mTopMaskPaint);
+-            }
+             if (mDrawBottomScrim) {
+                 canvas.drawBitmap(mBottomMaskBitmap, null, mBottomMaskRect, mBottomMaskPaint);
+             }
+-- 
+2.43.0
+

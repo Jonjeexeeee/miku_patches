@@ -1,0 +1,35 @@
+From cb42fb7e870ce3b2dbd830554566cc27939fc13b Mon Sep 17 00:00:00 2001
+From: Michael Bestas <mkbestas@lineageos.org>
+Date: Tue, 21 Dec 2021 23:50:23 +0200
+Subject: [PATCH 12/33] Settings: Hide "Mainline module version" preference
+
+* Remove misleading titled preference (Google Play system update)
+* This is always set to current android version for AOSP
+
+Change-Id: Ie9799e87de2f3a3421ff501ed8937f5f684458ee
+---
+ res/xml/firmware_version.xml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/res/xml/firmware_version.xml b/res/xml/firmware_version.xml
+index 4aa1265..9c2f190 100644
+--- a/res/xml/firmware_version.xml
++++ b/res/xml/firmware_version.xml
+@@ -76,12 +76,14 @@
+         settings:controller="com.android.settings.deviceinfo.firmwareversion.SecurityPatchLevelPreferenceController"/>
+ 
+     <!-- Mainline module version -->
++    <!--
+     <Preference
+         android:key="module_version"
+         android:title="@string/module_version"
+         android:summary="@string/summary_placeholder"
+         settings:enableCopying="true"
+         settings:controller="com.android.settings.deviceinfo.firmwareversion.MainlineModuleVersionPreferenceController"/>
++    -->
+ 
+     <!-- Baseband -->
+     <Preference
+-- 
+2.43.0
+

@@ -1,0 +1,30 @@
+From 1ff17ad9436592c7e2da9f458cb13e7b2e1a1782 Mon Sep 17 00:00:00 2001
+From: fukiame <fukiame@proton.me>
+Date: Sun, 10 Mar 2024 08:17:03 +0700
+Subject: [PATCH 16/33] Settings: miku_strings: proper spaces for SELinux
+ status
+
+Change-Id: Ie4d5f3c958372b09c0d51463d03b3d4b0b441093
+Signed-off-by: fukiame <fukiame@proton.me>
+---
+ res/values/miku_strings.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/res/values/miku_strings.xml b/res/values/miku_strings.xml
+index b5e7ce7..cce5865 100644
+--- a/res/values/miku_strings.xml
++++ b/res/values/miku_strings.xml
+@@ -48,8 +48,8 @@
+     <!-- SELinux Status -->
+     <string name="selinux_status">SELinux status</string>
+     <string name="selinux_status_disabled">Disabled? That is weird...</string>
+-    <string name="selinux_status_permissive">Permissive~Be careful~</string>
+-    <string name="selinux_status_enforcing">Enforcing.You are safe now.</string>
++    <string name="selinux_status_permissive">Permissive~ Be careful~</string>
++    <string name="selinux_status_enforcing">Enforcing. You are safe now.</string>
+ 
+      <!-- Status Bar Lyric -->
+     <string name="status_bar_show_lyric_title">Status bar lyric (need App support)</string>
+-- 
+2.43.0
+

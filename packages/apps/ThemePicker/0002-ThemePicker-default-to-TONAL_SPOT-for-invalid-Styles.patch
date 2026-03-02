@@ -1,0 +1,35 @@
+From 19a719372673d1d3e24048f8c972f74cd2538aa7 Mon Sep 17 00:00:00 2001
+From: Cosmin Tanislav <demonsingur@gmail.com>
+Date: Fri, 27 Jun 2025 13:52:28 +0300
+Subject: [PATCH 2/2] ThemePicker: default to TONAL_SPOT for invalid Styles
+
+It is possible for the current style to not be supported if users
+are coming from a stock ROM and logging into their Google account
+which will restore their settings.
+
+Default to TONAL_SPOT, same as in all other places which parse
+a Style value from string.
+
+Change-Id: I28c08cff5f7fbb63233cd465f19b6995365d1cde
+---
+ .../picker/color/data/repository/ColorPickerRepositoryImpl.kt | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/com/android/customization/picker/color/data/repository/ColorPickerRepositoryImpl.kt b/src/com/android/customization/picker/color/data/repository/ColorPickerRepositoryImpl.kt
+index 7e63834..ca5fafe 100644
+--- a/src/com/android/customization/picker/color/data/repository/ColorPickerRepositoryImpl.kt
++++ b/src/com/android/customization/picker/color/data/repository/ColorPickerRepositoryImpl.kt
+@@ -140,7 +140,9 @@ constructor(
+     override fun getCurrentColorOption(): ColorOptionModel {
+         val overlays = colorManager.currentOverlays
+         val styleOrNull = colorManager.currentStyle
+-        val style = styleOrNull?.let { Style.valueOf(it) } ?: Style.TONAL_SPOT
++        val style = runCatching {
++            styleOrNull?.let { Style.valueOf(it) }
++        }.getOrNull() ?: Style.TONAL_SPOT
+         val source = colorManager.currentColorSource
+         val colorOptionBuilder = ColorOptionImpl.Builder()
+         colorOptionBuilder.source = source
+-- 
+2.43.0
+

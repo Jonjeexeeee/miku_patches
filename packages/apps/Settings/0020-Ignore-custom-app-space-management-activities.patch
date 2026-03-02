@@ -1,0 +1,55 @@
+From bd68b4f39272712eab6b79f30b9dd9d8c30633ce Mon Sep 17 00:00:00 2001
+From: Danny Lin <danny@kdrag0n.dev>
+Date: Wed, 4 Nov 2020 00:51:36 -0800
+Subject: [PATCH 20/33] Ignore custom app space management activities
+
+Allowing apps to override the "Clear storage" function makes users
+powerless when it comes to clearing the data of a rogue app, short of
+reinstalling the entire app. I've never seen an app that uses this in a
+good way, so just remove it to allow clearing storage of any app.
+
+The most prominent example of this is the Google Search (Velvet) app,
+which does not allow the user to clear all data and leaves up to 100 MB
+of wasted space even after clearing storage in its custom space manager.
+It's also impossible to clear its data after disabling the app, which
+forces users to deal with wasted space for no reason.
+
+Change-Id: Ib80d4741750bcbb5c6e1dd844aa763ce4e24854c
+---
+ .../settings/applications/AppStorageSettings.java    | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
+
+diff --git a/src/com/android/settings/applications/AppStorageSettings.java b/src/com/android/settings/applications/AppStorageSettings.java
+index 0f52053..0d727d2 100644
+--- a/src/com/android/settings/applications/AppStorageSettings.java
++++ b/src/com/android/settings/applications/AppStorageSettings.java
+@@ -210,13 +210,6 @@ public class AppStorageSettings extends AppInfoWithHeader
+         if (mAppsControlDisallowedAdmin != null && !mAppsControlDisallowedBySystem) {
+             RestrictedLockUtils.sendShowAdminSupportDetailsIntent(
+                     getActivity(), mAppsControlDisallowedAdmin);
+-        } else if (mAppEntry.info.manageSpaceActivityName != null) {
+-            if (!Utils.isMonkeyRunning()) {
+-                Intent intent = new Intent(Intent.ACTION_DEFAULT);
+-                intent.setClassName(mAppEntry.info.packageName,
+-                        mAppEntry.info.manageSpaceActivityName);
+-                startActivityForResult(intent, REQUEST_MANAGE_SPACE);
+-            }
+         } else {
+             showDialogInner(DLG_CLEAR_DATA, 0);
+         }
+@@ -300,11 +293,8 @@ public class AppStorageSettings extends AppInfoWithHeader
+         if (appHasSpaceManagementUI) {
+             intent.setClassName(mAppEntry.info.packageName, mAppEntry.info.manageSpaceActivityName);
+         }
+-        final boolean isManageSpaceActivityAvailable =
+-                getPackageManager().resolveActivity(intent, 0) != null;
+ 
+-        if ((!appHasSpaceManagementUI && appRestrictsClearingData)
+-                || !isManageSpaceActivityAvailable) {
++        if (!appHasSpaceManagementUI && appRestrictsClearingData) {
+             mButtonsPref
+                     .setButton1Text(R.string.clear_user_data_text)
+                     .setButton1Icon(R.drawable.ic_settings_delete)
+-- 
+2.43.0
+

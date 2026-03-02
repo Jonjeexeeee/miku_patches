@@ -1,0 +1,85 @@
+From 2d8e8b16b7c68969d332d371658cf296ab996294 Mon Sep 17 00:00:00 2001
+From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
+Date: Mon, 18 Dec 2023 15:38:16 +0200
+Subject: [PATCH 22/33] remove confusing mention of Android Auto from
+ "Connected devices" screen
+
+---
+ .../AdvancedConnectedDeviceController.java    | 10 +-------
+ ...AdvancedConnectedDeviceControllerTest.java | 25 -------------------
+ 2 files changed, 1 insertion(+), 34 deletions(-)
+
+diff --git a/src/com/android/settings/connecteddevice/AdvancedConnectedDeviceController.java b/src/com/android/settings/connecteddevice/AdvancedConnectedDeviceController.java
+index 2855f0a..2f7dd6f 100644
+--- a/src/com/android/settings/connecteddevice/AdvancedConnectedDeviceController.java
++++ b/src/com/android/settings/connecteddevice/AdvancedConnectedDeviceController.java
+@@ -34,7 +34,6 @@ public class AdvancedConnectedDeviceController extends BasePreferenceController
+ 
+     private static final String DRIVING_MODE_SETTINGS_ENABLED =
+             "gearhead:driving_mode_settings_enabled";
+-    private static final String GEARHEAD_PACKAGE = "com.google.android.projection.gearhead";
+ 
+     public AdvancedConnectedDeviceController(Context context, String preferenceKey) {
+         super(context, preferenceKey);
+@@ -59,7 +58,7 @@ public class AdvancedConnectedDeviceController extends BasePreferenceController
+                 new NfcPreferenceController(context, NfcPreferenceController.KEY_TOGGLE_NFC);
+ 
+         return getConnectedDevicesSummaryResourceId(nfcPreferenceController,
+-                isDrivingModeAvailable(context), isAndroidAutoSettingAvailable(context));
++                isDrivingModeAvailable(context), false);
+     }
+ 
+     @VisibleForTesting
+@@ -68,13 +67,6 @@ public class AdvancedConnectedDeviceController extends BasePreferenceController
+                 getInt(context.getContentResolver(), DRIVING_MODE_SETTINGS_ENABLED, 0) == 1;
+     }
+ 
+-    @VisibleForTesting
+-    static boolean isAndroidAutoSettingAvailable(Context context) {
+-        final Intent intent = new Intent(IA_SETTINGS_ACTION);
+-        intent.setPackage(GEARHEAD_PACKAGE);
+-        return intent.resolveActivity(context.getPackageManager()) != null;
+-    }
+-
+     @VisibleForTesting
+     static int getConnectedDevicesSummaryResourceId(NfcPreferenceController
+             nfcPreferenceController,
+diff --git a/tests/robotests/src/com/android/settings/connecteddevice/AdvancedConnectedDeviceControllerTest.java b/tests/robotests/src/com/android/settings/connecteddevice/AdvancedConnectedDeviceControllerTest.java
+index 6ae670d..2af9242 100644
+--- a/tests/robotests/src/com/android/settings/connecteddevice/AdvancedConnectedDeviceControllerTest.java
++++ b/tests/robotests/src/com/android/settings/connecteddevice/AdvancedConnectedDeviceControllerTest.java
+@@ -99,31 +99,6 @@ public class AdvancedConnectedDeviceControllerTest {
+             AdvancedConnectedDeviceController.isDrivingModeAvailable(mContext)).isFalse();
+     }
+ 
+-    @Test
+-    public void isAndroidAutoSettingAvailable_returnTrue() {
+-        final ApplicationInfo appInfo =
+-                ApplicationInfoBuilder.newBuilder().setPackageName(ANDROID_AUTO_PACKAGE).build();
+-        final ActivityInfo activityInfo = new ActivityInfo();
+-        activityInfo.packageName = ANDROID_AUTO_PACKAGE;
+-        activityInfo.name = ANDROID_AUTO_PACKAGE;
+-        activityInfo.applicationInfo = appInfo;
+-        final ResolveInfo resolveInfo = new ResolveInfo();
+-        resolveInfo.activityInfo = activityInfo;
+-        mShadowPackageManager.addResolveInfoForIntent(
+-                buildAndroidAutoSettingsIntent(),
+-                resolveInfo);
+-
+-        assertThat(
+-            AdvancedConnectedDeviceController.isAndroidAutoSettingAvailable(mContext)).isTrue();
+-    }
+-
+-    @Test
+-    public void isAndroidAutoSettingAvailable_returnFalse() {
+-        // No ResolveInfo for Android Auto, expect false.
+-        assertThat(
+-            AdvancedConnectedDeviceController.isAndroidAutoSettingAvailable(mContext)).isFalse();
+-    }
+-
+     @Test
+     public void getConnectedDevicesSummaryResourceId_NFCAndDrivingModeAvailable() {
+         // NFC available, driving mode available
+-- 
+2.43.0
+

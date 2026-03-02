@@ -1,0 +1,32 @@
+From 250a047fd403bf3bc93f092683a88b105831e6c3 Mon Sep 17 00:00:00 2001
+From: ExactExampl <64069095+ExactExampl@users.noreply.github.com>
+Date: Fri, 5 Jan 2024 11:40:54 +0200
+Subject: [PATCH 01/74] core: jni: add a separate prop to activate ART
+ LowMemoryMode
+
+* We might want this for low ram devices, add an option that allows activating it separated from other low ram configs
+
+Change-Id: Ibe2ab18e806590c1b82f13079621eb176a279b5c
+---
+ core/jni/AndroidRuntime.cpp | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/core/jni/AndroidRuntime.cpp b/core/jni/AndroidRuntime.cpp
+index fa04a7942fa8..cc35c29bd0ee 100644
+--- a/core/jni/AndroidRuntime.cpp
++++ b/core/jni/AndroidRuntime.cpp
+@@ -928,6 +928,11 @@ int AndroidRuntime::startVm(JavaVM** pJavaVM, JNIEnv** pEnv, bool zygote, bool p
+       addOption("-XX:LowMemoryMode");
+     }
+ 
++    property_get("ro.config.art_lowmem", propBuf, "");
++    if (strcmp(propBuf, "true") == 0) {
++      addOption("-XX:LowMemoryMode");
++    }
++
+     /*
+      * Garbage-collection related options.
+      */
+-- 
+2.43.0
+

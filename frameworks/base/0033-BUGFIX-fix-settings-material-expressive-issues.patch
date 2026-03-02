@@ -1,0 +1,124 @@
+From 310fed59c550f8bfef5fe01647720e3d941e16e1 Mon Sep 17 00:00:00 2001
+From: rmp22 <195054967+rmp22@users.noreply.github.com>
+Date: Wed, 16 Jul 2025 21:56:08 +0800
+Subject: [PATCH 33/74] [BUGFIX] fix settings material expressive issues
+
+Change-Id: Ib13d0be99487ba8acf6ec39fa1a9e22f3cc497f0
+Signed-off-by: rmp22 <195054967+rmp22@users.noreply.github.com>
+---
+ .../widget/SettingsBasePreferenceFragment.kt  | 16 ++++++++
+ .../widget/SettingsPreferenceGroupAdapter.kt  | 37 ++++++++++++++++---
+ 2 files changed, 48 insertions(+), 5 deletions(-)
+
+diff --git a/packages/SettingsLib/SettingsTheme/src/com/android/settingslib/widget/SettingsBasePreferenceFragment.kt b/packages/SettingsLib/SettingsTheme/src/com/android/settingslib/widget/SettingsBasePreferenceFragment.kt
+index 8d12f01e24ed..5db2035be919 100644
+--- a/packages/SettingsLib/SettingsTheme/src/com/android/settingslib/widget/SettingsBasePreferenceFragment.kt
++++ b/packages/SettingsLib/SettingsTheme/src/com/android/settingslib/widget/SettingsBasePreferenceFragment.kt
+@@ -28,6 +28,16 @@ import androidx.recyclerview.widget.RecyclerView
+ /** Base class for Settings to use PreferenceFragmentCompat */
+ abstract class SettingsBasePreferenceFragment : PreferenceFragmentCompat() {
+ 
++    companion object {
++        private val excludedFromTheming = setOf(
++            "com.android.settings.applications.RunningServices"
++        )
++
++        fun shouldSkipTheming(fragment: PreferenceFragmentCompat): Boolean {
++            return excludedFromTheming.contains(fragment::class.qualifiedName)
++        }
++    }
++
+     @CallSuper
+     override fun onCreateView(
+         inflater: LayoutInflater,
+@@ -40,6 +50,9 @@ abstract class SettingsBasePreferenceFragment : PreferenceFragmentCompat() {
+     @CallSuper
+     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+         super.onViewCreated(view, savedInstanceState)
++        
++        if (shouldSkipTheming(this)) return
++
+         if (SettingsThemeHelper.isExpressiveTheme(requireContext())) {
+             // Don't allow any divider in between the preferences in expressive design.
+             setDivider(null)
+@@ -47,6 +60,9 @@ abstract class SettingsBasePreferenceFragment : PreferenceFragmentCompat() {
+     }
+ 
+     override fun onCreateAdapter(preferenceScreen: PreferenceScreen): RecyclerView.Adapter<*> {
++        if (shouldSkipTheming(this)) {
++            return super.onCreateAdapter(preferenceScreen)
++        }
+         if (SettingsThemeHelper.isExpressiveTheme(requireContext()))
+             return SettingsPreferenceGroupAdapter(preferenceScreen)
+         return super.onCreateAdapter(preferenceScreen)
+diff --git a/packages/SettingsLib/SettingsTheme/src/com/android/settingslib/widget/SettingsPreferenceGroupAdapter.kt b/packages/SettingsLib/SettingsTheme/src/com/android/settingslib/widget/SettingsPreferenceGroupAdapter.kt
+index d1c88de3f399..a0b29324c3a1 100644
+--- a/packages/SettingsLib/SettingsTheme/src/com/android/settingslib/widget/SettingsPreferenceGroupAdapter.kt
++++ b/packages/SettingsLib/SettingsTheme/src/com/android/settingslib/widget/SettingsPreferenceGroupAdapter.kt
+@@ -49,6 +49,13 @@ open class SettingsPreferenceGroupAdapter(preferenceGroup: PreferenceGroup) :
+ 
+     private val syncRunnable = Runnable { updatePreferencesList() }
+ 
++    private val excludedClasses = setOf(
++        "com.android.settingslib.widget.LayoutPreference",
++        "com.android.settingslib.widget.IllustrationPreference",
++        "com.android.settings.accessibility.TextReadingPreviewPreference",
++        "com.android.settings.accessibility.TextReadingResetPreference"
++    )
++
+     init {
+         val context = preferenceGroup.context
+         mNormalPaddingStart =
+@@ -111,7 +118,17 @@ open class SettingsPreferenceGroupAdapter(preferenceGroup: PreferenceGroup) :
+         var endIndex = -1
+         var currentParent: PreferenceGroup? = group
+         for (i in 0 until itemCount) {
+-            when (val pref = getItem(i)) {
++            val pref = getItem(i)
++            val isExcludedFromExpressive = pref?.javaClass?.name in excludedClasses
++            if (isExcludedFromExpressive) {
++                cornerStyles[i] = 0
++                startIndex = -1
++                endIndex = -1
++                currentParent = pref?.parent as? PreferenceGroup ?: currentParent
++                continue
++            }
++
++            when (pref) {
+                 // the preference has round corner background, so we don't need to handle it.
+                 is GroupSectionDividerMixin -> {
+                     cornerStyles[i] = 0
+@@ -176,16 +193,26 @@ open class SettingsPreferenceGroupAdapter(preferenceGroup: PreferenceGroup) :
+     /** handle roundCorner background */
+     private fun updateBackground(holder: PreferenceViewHolder, position: Int) {
+         val context = holder.itemView.context
++        val pref = getItem(position)
++
++        val isExcludedFromExpressive = pref?.javaClass?.name in excludedClasses
+         @DrawableRes
+         val backgroundRes =
+-            when (SettingsThemeHelper.isExpressiveTheme(context)) {
+-                true -> getRoundCornerDrawableRes(position, isSelected = false)
+-                else -> mLegacyBackgroundRes
++            when {
++                SettingsThemeHelper.isExpressiveTheme(context) && isExcludedFromExpressive -> {
++                    mLegacyBackgroundRes
++                }
++                SettingsThemeHelper.isExpressiveTheme(context) -> {
++                    getRoundCornerDrawableRes(position, isSelected = false)
++                }
++                else -> {
++                    mLegacyBackgroundRes
++                }
+             }
+ 
+         val v = holder.itemView
+         // Update padding
+-        if (SettingsThemeHelper.isExpressiveTheme(context)) {
++        if (SettingsThemeHelper.isExpressiveTheme(context) && !isExcludedFromExpressive) {
+             val (paddingStart, paddingEnd) = getStartEndPadding(position, backgroundRes)
+             v.setPaddingRelative(paddingStart, v.paddingTop, paddingEnd, v.paddingBottom)
+             v.clipToOutline = backgroundRes != 0
+-- 
+2.43.0
+

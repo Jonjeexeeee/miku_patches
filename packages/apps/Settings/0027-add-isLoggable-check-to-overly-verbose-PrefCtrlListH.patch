@@ -1,0 +1,28 @@
+From 0bdd59879ffc826a1d105414093ee720a26c6d99 Mon Sep 17 00:00:00 2001
+From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
+Date: Fri, 15 Nov 2024 08:18:09 +0200
+Subject: [PATCH 27/33] add isLoggable check to overly verbose
+ PrefCtrlListHelper log statement
+
+---
+ .../android/settings/core/PreferenceControllerListHelper.java | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/com/android/settings/core/PreferenceControllerListHelper.java b/src/com/android/settings/core/PreferenceControllerListHelper.java
+index dea8c97..9dc0a9f 100644
+--- a/src/com/android/settings/core/PreferenceControllerListHelper.java
++++ b/src/com/android/settings/core/PreferenceControllerListHelper.java
+@@ -74,7 +74,9 @@ public class PreferenceControllerListHelper {
+             try {
+                 controller = BasePreferenceController.createInstance(context, controllerName);
+             } catch (IllegalStateException e) {
+-                Log.d(TAG, "Could not find Context-only controller for pref: " + controllerName);
++                if (Log.isLoggable(TAG, Log.DEBUG)) {
++                    Log.d(TAG, "Could not find Context-only controller for pref: " + controllerName);
++                }
+                 final String key = metadata.getString(METADATA_KEY);
+                 final boolean isWorkProfile = metadata.getBoolean(METADATA_FOR_WORK, false);
+                 if (TextUtils.isEmpty(key)) {
+-- 
+2.43.0
+

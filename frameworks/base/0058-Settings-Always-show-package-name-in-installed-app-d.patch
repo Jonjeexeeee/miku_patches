@@ -1,0 +1,60 @@
+From 2a5981a41f04ec149196361704eb029a0c6f0597 Mon Sep 17 00:00:00 2001
+From: Michael Bestas <mkbestas@gmail.com>
+Date: Wed, 27 Mar 2024 19:31:10 +0200
+Subject: [PATCH 58/74] Settings: Always show package name in installed app
+ details
+
+Change-Id: I5c57c63a494bed90bf191234206fa0eb7477c83c
+---
+ .../spaprivileged/template/app/AppInfo.kt         | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/packages/SettingsLib/SpaPrivileged/src/com/android/settingslib/spaprivileged/template/app/AppInfo.kt b/packages/SettingsLib/SpaPrivileged/src/com/android/settingslib/spaprivileged/template/app/AppInfo.kt
+index 5a524d944a24..4cdffda5c26d 100644
+--- a/packages/SettingsLib/SpaPrivileged/src/com/android/settingslib/spaprivileged/template/app/AppInfo.kt
++++ b/packages/SettingsLib/SpaPrivileged/src/com/android/settingslib/spaprivileged/template/app/AppInfo.kt
+@@ -36,7 +36,6 @@ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.unit.Dp
+-import com.android.settingslib.development.DevelopmentSettingsEnabler
+ import com.android.settingslib.spa.framework.compose.rememberDrawablePainter
+ import com.android.settingslib.spa.framework.theme.SettingsDimension
+ import com.android.settingslib.spa.framework.theme.isSpaExpressiveEnabled
+@@ -119,17 +118,15 @@ class AppInfoProvider(private val packageInfo: PackageInfo) {
+     }
+ 
+     @Composable
+-    fun FooterAppVersion(showPackageName: Boolean = rememberIsDevelopmentSettingsEnabled()) {
++    fun FooterAppVersion() {
+         val context = LocalContext.current
+         val footer =
+-            remember(packageInfo, showPackageName) {
++            remember(packageInfo) {
+                 val list = mutableListOf<String>()
+                 packageInfo.versionNameBidiWrapped?.let {
+                     list += context.getString(R.string.version_text, it)
+                 }
+-                if (showPackageName) {
+-                    list += packageInfo.packageName
+-                }
++                list += packageInfo.packageName
+                 list.joinToString(separator = System.lineSeparator())
+             }
+         if (footer.isBlank()) return
+@@ -143,12 +140,6 @@ class AppInfoProvider(private val packageInfo: PackageInfo) {
+         }
+     }
+ 
+-    @Composable
+-    private fun rememberIsDevelopmentSettingsEnabled(): Boolean {
+-        val context = LocalContext.current
+-        return remember { DevelopmentSettingsEnabler.isDevelopmentSettingsEnabled(context) }
+-    }
+-
+     private companion object {
+         /** Wrapped the version name, so its directionality still keep same when RTL. */
+         val PackageInfo.versionNameBidiWrapped: String?
+-- 
+2.43.0
+

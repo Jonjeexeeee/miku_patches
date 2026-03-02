@@ -1,0 +1,28 @@
+From 75ece878bf731aaedc4bdb977a0368f9b9988453 Mon Sep 17 00:00:00 2001
+From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
+Date: Sat, 2 Mar 2024 12:29:45 +0200
+Subject: [PATCH 24/33] don't show "More options" button in App info uninstall
+ dialog
+
+That button opens app's App info screen.
+---
+ src/com/android/settings/spa/app/AppUtil.kt | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/com/android/settings/spa/app/AppUtil.kt b/src/com/android/settings/spa/app/AppUtil.kt
+index 64da613..7b319ae 100644
+--- a/src/com/android/settings/spa/app/AppUtil.kt
++++ b/src/com/android/settings/spa/app/AppUtil.kt
+@@ -37,6 +37,7 @@ fun Context.startUninstallActivity(
+ 
+     val intent = Intent(Intent.ACTION_UNINSTALL_PACKAGE, packageUri).apply {
+         putExtra(Intent.EXTRA_UNINSTALL_ALL_USERS, forAllUsers)
++        putExtra(Intent.EXTRA_UNINSTALL_SHOW_MORE_OPTIONS_BUTTON, false)
+     }
+     startActivityAsUser(intent, userHandle)
+-}
+\ No newline at end of file
++}
+-- 
+2.43.0
+

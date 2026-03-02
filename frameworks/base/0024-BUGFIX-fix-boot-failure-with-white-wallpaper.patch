@@ -1,0 +1,29 @@
+From f729a17311818faa4fe11a0c25b2737cb634ab45 Mon Sep 17 00:00:00 2001
+From: rmp22 <195054967+rmp22@users.noreply.github.com>
+Date: Wed, 6 Aug 2025 15:55:10 +0800
+Subject: [PATCH 24/74] [BUGFIX] fix boot failure with white wallpaper
+
+Change-Id: I906c2335a08e6ac43a40ff0b1411c900b2f0a874
+Signed-off-by: rmp22 <195054967+rmp22@users.noreply.github.com>
+---
+ .../com/android/systemui/statusbar/phone/ScrimController.java | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/ScrimController.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/ScrimController.java
+index 8f53ea0b651c..699dd75ee260 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/ScrimController.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/ScrimController.java
+@@ -1194,7 +1194,9 @@ public class ScrimController implements ViewTreeObserver.OnPreDrawListener, Dump
+         setOrAdaptCurrentAnimation(mScrimBehind);
+         setOrAdaptCurrentAnimation(mNotificationsScrim);
+         setOrAdaptCurrentAnimation(mScrimInFront);
+-        dispatchBackScrimState(mScrimBehind.getViewAlpha());
++        if (mScrimBehind != null) {
++            dispatchBackScrimState(mScrimBehind.getViewAlpha());
++        }
+     }
+ 
+     /**
+-- 
+2.43.0
+

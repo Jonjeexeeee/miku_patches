@@ -1,0 +1,46 @@
+From 87163d5a3e5700a73d3e0aa7fd0834ac3e2adfff Mon Sep 17 00:00:00 2001
+From: rmp22 <195054967+rmp22@users.noreply.github.com>
+Date: Tue, 5 Aug 2025 22:51:05 +0800
+Subject: [PATCH 02/12] [BUGFIX] fix hardware buffer crash
+
+Change-Id: I7dee55ca9faf6e2c23b0f102aa5429094d8acb90
+Signed-off-by: rmp22 <195054967+rmp22@users.noreply.github.com>
+---
+ .../com/android/quickstep/TaskThumbnailCache.kt    | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/quickstep/src/com/android/quickstep/TaskThumbnailCache.kt b/quickstep/src/com/android/quickstep/TaskThumbnailCache.kt
+index 1d880ab..5d7ed9f 100644
+--- a/quickstep/src/com/android/quickstep/TaskThumbnailCache.kt
++++ b/quickstep/src/com/android/quickstep/TaskThumbnailCache.kt
+@@ -105,10 +105,15 @@ internal constructor(
+         }
+ 
+         // Get thumbnail from system
+-        var thumbnailData =
+-            ActivityManagerWrapper.getInstance().getTaskThumbnail(task.key.id, lowResolution)
+-        if (thumbnailData.thumbnail == null) {
+-            thumbnailData = ActivityManagerWrapper.getInstance().takeTaskThumbnail(task.key.id)
++        val thumbnailData: ThumbnailData = try {
++            var thumb =
++                ActivityManagerWrapper.getInstance().getTaskThumbnail(task.key.id, lowResolution)
++            if (thumb.thumbnail == null) {
++                thumb = ActivityManagerWrapper.getInstance().takeTaskThumbnail(task.key.id)
++            }
++            thumb
++        } catch (e: Exception) {
++            return null
+         }
+ 
+         // Avoid an async timing issue that a low res entry replaces an existing high
+@@ -127,6 +132,7 @@ internal constructor(
+         return thumbnailData
+     }
+ 
++
+     /**
+      * Asynchronously fetches the thumbnail for the given `task`.
+      *
+-- 
+2.43.0
+

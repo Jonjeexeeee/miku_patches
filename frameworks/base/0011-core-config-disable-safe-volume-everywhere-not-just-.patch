@@ -1,0 +1,36 @@
+From 461c6bda51e4b3e9bab4dda2686f60d1e808bc64 Mon Sep 17 00:00:00 2001
+From: Rusty Bird <rustybird@net-c.com>
+Date: Wed, 22 Apr 2020 18:28:33 +0000
+Subject: [PATCH 11/74] core/config: disable safe volume everywhere, not just
+ the US
+
+Safe Volume has many false alarms. And if overridden by the user, at
+every 20 hours of accumulated(!) audio playback it will intentionally
+reset - even while the audio is playing. This can ruin the listening
+experience, and ironically pose a safety hazard when e.g. the user is
+operating a vehicle...
+
+AOSP already opted out of Safe Volume in the overlays for Mobile Country
+Code 310-316 (= US). Make this universal.
+
+Signed-off-by: Rusty Bird <rustybird@net-c.com>
+---
+ core/res/res/values/config.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/core/res/res/values/config.xml b/core/res/res/values/config.xml
+index f606bf6e8f69..0508ec4fe95a 100644
+--- a/core/res/res/values/config.xml
++++ b/core/res/res/values/config.xml
+@@ -3362,7 +3362,7 @@
+ 
+     <!-- Whether safe headphone hearing is enforced by any regulation (e.g.
+          EN50332-3, EN50332-2) or not (country specific). -->
+-    <bool name="config_safe_media_volume_enabled">true</bool>
++    <bool name="config_safe_media_volume_enabled">false</bool>
+ 
+     <!-- Whether safe headphone sound dosage warning is enabled or not.
+          This value should only be overlaid to true when a vendor supports
+-- 
+2.43.0
+

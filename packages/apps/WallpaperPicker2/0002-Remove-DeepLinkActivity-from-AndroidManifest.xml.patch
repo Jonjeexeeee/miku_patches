@@ -1,0 +1,37 @@
+From 58508cc20e6333c74228857e21e1ceead7f3694b Mon Sep 17 00:00:00 2001
+From: flawedworld <flawedworld@flawed.world>
+Date: Fri, 14 Jan 2022 10:47:58 +0000
+Subject: [PATCH 2/3] Remove DeepLinkActivity from AndroidManifest.xml
+
+---
+ AndroidManifest.xml | 14 --------------
+ 1 file changed, 14 deletions(-)
+
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index d473bf0..ee69960 100755
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -111,20 +111,6 @@
+         </intent-filter>
+     </activity>
+ 
+-    <activity android:name="com.android.wallpaper.picker.DeepLinkActivity"
+-        android:theme="@style/WallpaperTheme.NoBackground"
+-        android:exported="true">
+-        <intent-filter android:autoVerify="true">
+-            <action android:name="android.intent.action.VIEW" />
+-            <category android:name="android.intent.category.DEFAULT" />
+-            <category android:name="android.intent.category.BROWSABLE" />
+-            <data
+-                android:host="g.co"
+-                android:pathPrefix="/wallpaper"
+-                android:scheme="https" />
+-        </intent-filter>
+-    </activity>
+-
+     <activity-alias
+         android:name="com.android.wallpaper.picker.CategoryPickerActivity"
+         android:targetActivity="com.android.wallpaper.picker.TrampolinePickerActivity"
+-- 
+2.43.0
+

@@ -1,0 +1,72 @@
+From d7b7482ccecce905baeaa418ef7cd79f5a92cb52 Mon Sep 17 00:00:00 2001
+From: rmp22 <195054967+rmp22@users.noreply.github.com>
+Date: Wed, 13 Aug 2025 17:47:30 +0800
+Subject: [PATCH 01/12] [BUGFIX] fix wrong thread exception
+
+the taskcontainers are created on the main thread while endLauncherTransitionController sometimes execute on uithread. always make sure to execute animation end on main thread to avoid crash
+
+                // The TaskView lifecycle is starts the ViewModel during onBind, and cleans it in
+                // onRecycle. So it should be initialized at this point. TaskView Lifecycle:
+                // `bind` -> `onBind` ->  onAttachedToWindow() -> onDetachFromWindow -> onRecycle
+                coroutineJobs +=
+                    coroutineScope.launch(dispatcherProvider.main) {
+                        viewModel!!.state.collectLatest(::updateTaskViewState)
+                    }
+
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: FATAL EXCEPTION: UiThreadHelper
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: Process: com.android.launcher3, PID: 3025
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: android.view.ViewRootImpl$CalledFromWrongThreadException: Only the original thread that created a view hierarchy can touch its views. Expected: main Calling: UiThreadHelper
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.view.ViewRootImpl.checkThread(ViewRootImpl.java:11369)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.view.ViewRootImpl.focusableViewAvailable(ViewRootImpl.java:6555)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.view.ViewGroup.focusableViewAvailable(ViewGroup.java:977)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.view.ViewGroup.focusableViewAvailable(ViewGroup.java:977)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.view.ViewGroup.focusableViewAvailable(ViewGroup.java:977)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.view.ViewGroup.focusableViewAvailable(ViewGroup.java:977)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.view.ViewGroup.focusableViewAvailable(ViewGroup.java:977)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.view.ViewGroup.focusableViewAvailable(ViewGroup.java:977)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at com.android.launcher3.PagedView.focusableViewAvailable(PagedView.java:1023)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.view.ViewGroup.focusableViewAvailable(ViewGroup.java:977)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.view.View.setFlags(View.java:18582)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.view.View.setVisibility(View.java:13742)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at com.android.quickstep.views.TaskView.onFullscreenProgressChanged(TaskView.kt:1810)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at com.android.quickstep.views.TaskView.setFullscreenProgress(TaskView.kt:324)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at com.android.quickstep.views.RecentsView.setFullscreenProgress(RecentsView.java:2276)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at com.android.quickstep.views.RecentsView$2.setValue(RecentsView.java:302)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at com.android.quickstep.views.RecentsView$2.setValue(RecentsView.java:299)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.animation.PropertyValuesHolder$FloatPropertyValuesHolder.setAnimatedValue(PropertyValuesHolder.java:1379)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.animation.ObjectAnimator.animateValue(ObjectAnimator.java:977)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.animation.ValueAnimator.setCurrentFraction(ValueAnimator.java:771)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at com.android.launcher3.anim.AnimatorPlaybackController$Holder.setProgress(AnimatorPlaybackController.java:387)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at com.android.launcher3.anim.AnimatorPlaybackController.setPlayFraction(AnimatorPlaybackController.java:247)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at com.android.launcher3.anim.AnimatorPlaybackController.onAnimationUpdate(AnimatorPlaybackController.java:269)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.animation.Animator$AnimatorCaller.lambda$static$4(Animator.java:931)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.animation.Animator$AnimatorCaller$$ExternalSyntheticLambda6.call(D8$$SyntheticClass:0)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.animation.Animator.callOnList(Animator.java:742)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.animation.ValueAnimator.animateValue(ValueAnimator.java:1666)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at android.animation.ValueAnimator.end(ValueAnimator.java:1214)
+08-12 22:02:18.334  3025  3177 E AndroidRuntime: 	at com.android.quickstep.AbsSwipeUpHandler.endLauncherTransitionController(AbsSwipeUpHandler.java:2153)
+
+Change-Id: I4a6546693f701f9f7dd28a13001cebe35748d81b
+Signed-off-by: rmp22 <195054967+rmp22@users.noreply.github.com>
+---
+ quickstep/src/com/android/quickstep/AbsSwipeUpHandler.java | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/quickstep/src/com/android/quickstep/AbsSwipeUpHandler.java b/quickstep/src/com/android/quickstep/AbsSwipeUpHandler.java
+index 8eb9c75..3299f35 100644
+--- a/quickstep/src/com/android/quickstep/AbsSwipeUpHandler.java
++++ b/quickstep/src/com/android/quickstep/AbsSwipeUpHandler.java
+@@ -2150,7 +2150,9 @@ public abstract class AbsSwipeUpHandler<
+             // End the animation, but stay at the same visual progress.
+             mLauncherTransitionController.getNormalController().dispatchSetInterpolator(
+                     t -> Utilities.boundToRange(mCurrentShift.value, 0, 1));
+-            mLauncherTransitionController.getNormalController().getAnimationPlayer().end();
++            MAIN_EXECUTOR.execute(() -> {
++                mLauncherTransitionController.getNormalController().getAnimationPlayer().end();
++            });
+             mLauncherTransitionController = null;
+         }
+ 
+-- 
+2.43.0
+

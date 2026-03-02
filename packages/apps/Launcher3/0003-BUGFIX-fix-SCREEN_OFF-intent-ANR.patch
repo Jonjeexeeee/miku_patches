@@ -1,0 +1,65 @@
+From c802f2b0839bea986967f70d7cc31d6a50b83085 Mon Sep 17 00:00:00 2001
+From: rmp22 <195054967+rmp22@users.noreply.github.com>
+Date: Tue, 5 Aug 2025 23:16:10 +0800
+Subject: [PATCH 03/12] [BUGFIX] fix SCREEN_OFF intent ANR
+
+Change-Id: I2c4e698a21f6a4d79e9758cde45b49bc7570bb32
+Signed-off-by: rmp22 <195054967+rmp22@users.noreply.github.com>
+---
+ .../launcher3/util/ScreenOnTracker.java       | 26 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/src/com/android/launcher3/util/ScreenOnTracker.java b/src/com/android/launcher3/util/ScreenOnTracker.java
+index 8ffe9ea..78f6c53 100644
+--- a/src/com/android/launcher3/util/ScreenOnTracker.java
++++ b/src/com/android/launcher3/util/ScreenOnTracker.java
+@@ -19,6 +19,8 @@ import static android.content.Intent.ACTION_SCREEN_OFF;
+ import static android.content.Intent.ACTION_SCREEN_ON;
+ import static android.content.Intent.ACTION_USER_PRESENT;
+ 
++import static com.android.launcher3.util.Executors.MAIN_EXECUTOR;
++import static com.android.launcher3.util.Executors.THREAD_POOL_EXECUTOR;
+ import static com.android.launcher3.util.Executors.UI_HELPER_EXECUTOR;
+ 
+ import android.content.Context;
+@@ -78,17 +80,33 @@ public class ScreenOnTracker implements SafeCloseable {
+         String action = intent.getAction();
+         if (ACTION_SCREEN_ON.equals(action)) {
+             mIsScreenOn = true;
+-            dispatchScreenOnChanged();
++            THREAD_POOL_EXECUTOR.execute(() -> {
++                dispatchScreenOnChanged();
++            });
+         } else if (ACTION_SCREEN_OFF.equals(action)) {
+             mIsScreenOn = false;
+-            dispatchScreenOnChanged();
++            THREAD_POOL_EXECUTOR.execute(() -> {
++                dispatchScreenOnChanged();
++            });
+         } else if (ACTION_USER_PRESENT.equals(action)) {
+-            mListeners.forEach(ScreenOnListener::onUserPresent);
++            THREAD_POOL_EXECUTOR.execute(() -> {
++                dispatchUserPresent();
++            });
+         }
+     }
+ 
+     private void dispatchScreenOnChanged() {
+-        mListeners.forEach(l -> l.onScreenOnChanged(mIsScreenOn));
++        for (ScreenOnListener listener : mListeners) {
++            MAIN_EXECUTOR.execute(() -> {
++                listener.onScreenOnChanged(mIsScreenOn);
++            });
++        }
++    }
++
++    private void dispatchUserPresent() {
++        for (ScreenOnListener listener : mListeners) {
++            MAIN_EXECUTOR.execute(listener::onUserPresent);
++        }
+     }
+ 
+     /** Returns if the screen is on or not */
+-- 
+2.43.0
+

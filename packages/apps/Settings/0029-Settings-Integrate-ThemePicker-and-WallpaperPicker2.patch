@@ -1,0 +1,32 @@
+From c61b564179aa9968bc4a9364b74ca7b275957563 Mon Sep 17 00:00:00 2001
+From: Danny Lin <danny@kdrag0n.dev>
+Date: Sat, 17 Apr 2021 15:15:51 +0100
+Subject: [PATCH 29/33] Settings: Integrate ThemePicker and WallpaperPicker2
+
+This uses the standalone wallpaper picker class from WallpaperPicker2 as
+seen in the Pixel stock ROM.
+---
+ res/values/config.xml | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/res/values/config.xml b/res/values/config.xml
+index 8e0e9d7..fa245d2 100644
+--- a/res/values/config.xml
++++ b/res/values/config.xml
+@@ -48,10 +48,10 @@
+     </string>
+ 
+     <!-- Package name and fully-qualified class name for the wallpaper picker activity. -->
+-    <string name="config_wallpaper_picker_package" translatable="false">com.android.settings</string>
+-    <string name="config_wallpaper_picker_class" translatable="false">com.android.settings.Settings$WallpaperSettingsActivity</string>
++    <string name="config_wallpaper_picker_package" translatable="false">com.android.wallpaper</string>
++    <string name="config_wallpaper_picker_class" translatable="false">com.android.wallpaper.picker.CategoryPickerActivity</string>
+     <!-- Fully-qualified class name for the styles & wallpaper picker activity. -->
+-    <string name="config_styles_and_wallpaper_picker_class" translatable="false"></string>
++    <string name="config_styles_and_wallpaper_picker_class" translatable="false">com.android.customization.picker.CustomizationPickerActivity</string>
+     <!-- Action name for the wallpaper picker activity. -->
+     <string name="config_wallpaper_picker_action" translatable="false">android.intent.action.MAIN</string>
+     <!-- Action name for the styles & wallpaper picker activity. -->
+-- 
+2.43.0
+
